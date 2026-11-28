@@ -102,6 +102,7 @@ const en = {
         bannerTitle: 'Discover Your Signature Style',
         bannerDescription:
           'Step into a world of modern menswear, where every detail reflects confidence. Explore refined essentials and timeless pieces designed to elevate your everyday look.',
+        bannerMobileDescription: 'Timeless, refined essentials for a confident everyday look',
       },
       women: {
         navLabel: 'Women',
@@ -110,6 +111,7 @@ const en = {
         bannerTitle: 'Made for Your Every Moment',
         bannerDescription:
           'Modern silhouettes. Effortless confidence. A wardrobe that feels entirely yours. Discover carefully selected womenswear designed to bring style into your everyday — from relaxed essentials to statement pieces that stand out.',
+        bannerMobileDescription: 'Carefully selected womenswear for your everyday look',
       },
       accessories: {
         navLabel: 'Accessories',
@@ -118,6 +120,7 @@ const en = {
         bannerTitle: 'Accessories that define you',
         bannerDescription:
           'Discover the details that complete your look. From everyday essentials to statement pieces, find your new favorites.',
+        bannerMobileDescription: 'Find your new favorites among essentials and statement pieces',
       },
       fragrances: {
         navLabel: 'Parfumes',
@@ -126,6 +129,8 @@ const en = {
         bannerTitle: 'Discover the Essence of Luxury',
         bannerDescription:
           'Fragrances that speak in emotion, not words. Each fragrance is a journey — crafted with rare ingredients and timeless artistry — created to awaken your senses and tell your story without saying a single word.',
+        bannerMobileDescription:
+          'Exquisite fragrances to complement your style and every occasion.',
       },
       shoes: {
         navLabel: 'Shoes',
@@ -134,6 +139,8 @@ const en = {
         bannerTitle: 'Find Your Next Favorite Pair',
         bannerDescription:
           'Step into styles made for every step. Timeless with every moment, and new favorites designed to move with you.',
+        bannerMobileDescription:
+          'Timeless essentials and modern silhouettes designed to move with you',
       },
     },
   },

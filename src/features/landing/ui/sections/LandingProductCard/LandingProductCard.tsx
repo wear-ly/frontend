@@ -14,7 +14,29 @@ type LandingProductCardProps = {
   price: string;
   imageClassName?: string;
   ctaLabel?: string;
+  variant?: 'landing' | 'catalog';
 };
+
+const cardVariants = {
+  landing: {
+    media: 'aspect-413/493',
+    imageLink: 'h-[78%]',
+    addToCart: 'right-3 bottom-3 md:right-4 md:bottom-4',
+    meta: 'flex items-start justify-between gap-3',
+    title: 'text-sm md:text-base',
+    price: 'text-sm md:text-base',
+    cta: 'h-10 w-fit bg-transparent',
+  },
+  catalog: {
+    media: 'aspect-171/305 md:aspect-413/493',
+    imageLink: 'h-[68.5%] md:h-[78%]',
+    addToCart: 'right-2 bottom-2 md:right-4 md:bottom-4',
+    meta: 'flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-3',
+    title: 'text-base',
+    price: 'text-base',
+    cta: 'h-12 w-full bg-[#fafafa] md:h-10 md:w-fit md:bg-transparent',
+  },
+} as const;
 
 export default function LandingProductCard({
   id,
@@ -24,13 +46,20 @@ export default function LandingProductCard({
   price,
   imageClassName = 'object-cover object-top',
   ctaLabel,
+  variant = 'landing',
 }: LandingProductCardProps) {
   const { t } = useTranslation();
+  const classes = cardVariants[variant];
 
   return (
     <article className="group flex w-full flex-col gap-3 md:gap-[19px]">
-      <div className="relative flex aspect-413/493 w-full items-center justify-center overflow-hidden bg-[#fafafa]">
-        <Link href={href} className="relative aspect-258/387 h-[78%] shrink-0 overflow-hidden">
+      <div
+        className={`relative flex w-full items-center justify-center overflow-hidden bg-[#fafafa] ${classes.media}`}
+      >
+        <Link
+          href={href}
+          className={`relative aspect-258/387 shrink-0 overflow-hidden ${classes.imageLink}`}
+        >
           <Image
             src={image.src}
             alt={image.alt}
@@ -50,7 +79,7 @@ export default function LandingProductCard({
 
         <Link
           href={href}
-          className="absolute right-3 bottom-3 z-1 flex size-12 items-center justify-center rounded-full border-none bg-black text-white no-underline transition-transform duration-200 hover:scale-105 md:right-4 md:bottom-4 md:size-[60px]"
+          className={`absolute z-1 flex size-12 items-center justify-center rounded-full border-none bg-black text-white no-underline transition-transform duration-200 hover:scale-105 md:size-[60px] ${classes.addToCart}`}
           aria-label={t.landing.addToCart}
         >
           <svg
@@ -68,19 +97,23 @@ export default function LandingProductCard({
       </div>
 
       <div className="flex flex-col gap-3 md:gap-[19px]">
-        <div className="flex items-start justify-between gap-3">
+        <div className={classes.meta}>
           <Link href={href} className="min-w-0 no-underline hover:underline">
-            <h3 className="m-0 font-(family-name:--font-unbounded) text-sm font-medium break-words text-dark md:text-base">
+            <h3
+              className={`m-0 font-(family-name:--font-unbounded) font-medium break-words text-dark ${classes.title}`}
+            >
               {title}
             </h3>
           </Link>
-          <span className="shrink-0 font-(family-name:--font-unbounded) text-sm font-light text-dark md:text-base">
+          <span
+            className={`shrink-0 font-(family-name:--font-unbounded) font-light text-dark ${classes.price}`}
+          >
             {price}
           </span>
         </div>
         <Link
           href={href}
-          className="inline-flex h-10 w-fit items-center justify-center rounded-[8px] border border-black bg-transparent px-4 font-(family-name:--font-unbounded) text-sm font-normal text-dark no-underline transition-colors hover:bg-black hover:text-white"
+          className={`inline-flex items-center justify-center rounded-[8px] border border-black px-4 font-(family-name:--font-unbounded) text-sm font-normal text-dark no-underline transition-colors hover:bg-black hover:text-white ${classes.cta}`}
         >
           {ctaLabel ?? t.landing.showMore}
         </Link>

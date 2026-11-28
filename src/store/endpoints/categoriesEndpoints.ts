@@ -1,4 +1,5 @@
 import { api } from '../api';
+import { fetchAllPages } from '../api/fetchAllPages';
 import { unwrapList } from '../api/unwrapList';
 import {
   Category,
@@ -42,8 +43,8 @@ const categoriesEndpoints = api.injectEndpoints({
 
     // Підкатегорії
     getSubcategories: builder.query<Subcategory[], void>({
-      query: () => '/api/categories/subcategories/',
-      transformResponse: (response: unknown) => unwrapList<Subcategory>(response),
+      queryFn: (_arg, _api, _extra, baseQuery) =>
+        fetchAllPages<Subcategory>(baseQuery, '/api/categories/subcategories/'),
     }),
     getSubcategoryById: builder.query<Subcategory, number>({
       query: (id) => `/api/categories/subcategories/${id}/`,

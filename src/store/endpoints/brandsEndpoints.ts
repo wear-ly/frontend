@@ -1,12 +1,11 @@
 import { api } from '../api';
-import { unwrapList } from '../api/unwrapList';
+import { fetchAllPages } from '../api/fetchAllPages';
 import type { Brand, BrandCreateInput, BrandUpdateInput } from '../types';
 
 const brandsEndpoints = api.injectEndpoints({
   endpoints: (builder) => ({
     getBrands: builder.query<Brand[], void>({
-      query: () => '/api/brands/',
-      transformResponse: (response: unknown) => unwrapList<Brand>(response),
+      queryFn: (_arg, _api, _extra, baseQuery) => fetchAllPages<Brand>(baseQuery, '/api/brands/'),
     }),
     getBrandById: builder.query<Brand, number>({
       query: (id) => `/api/brands/${id}/`,
