@@ -13,7 +13,6 @@ import type {
 } from '@/features/catalog/model/catalogFilters';
 import type { CatalogProduct } from '@/features/catalog/model/catalogProduct';
 import { mapApiProductToCatalogCard } from '@/features/catalog/lib/mapApiProductToCatalogCard';
-import { buildCatalogStubProducts, hasCatalogStubs } from '@/features/catalog/mocks/catalogStubs';
 import { useTranslation } from '@/i18n/useTranslation';
 import { useGetBrandsQuery } from '@/store/endpoints/brandsEndpoints';
 import {
@@ -244,11 +243,6 @@ export function useCatalogListing(category: CatalogScope, filters: CatalogListin
         });
       });
 
-    const listed =
-      mapped.length === 0 && hasCatalogStubs(category)
-        ? buildCatalogStubProducts(category, locale)
-        : mapped;
-
     const brandFilters = new Set(filters.brand ?? []);
     const colorFilters = new Set(filters.color ?? []);
     const sizeFilters = new Set(filters.size ?? []);
@@ -256,7 +250,7 @@ export function useCatalogListing(category: CatalogScope, filters: CatalogListin
     const genderFilters = new Set(filters.gender ?? []);
     const groupFilters = new Set(filters.group ?? []);
 
-    const filtered = listed.filter((product) => {
+    const filtered = mapped.filter((product) => {
       if (filters.q) {
         const needle = filters.q.toLowerCase();
         const haystack = [product.title, product.description, product.brandName]
