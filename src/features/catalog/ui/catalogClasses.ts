@@ -2,11 +2,11 @@ export const catalogSection = {
   banner:
     'relative left-1/2 mb-4 w-screen max-w-[100vw] -translate-x-1/2 overflow-hidden bg-cover bg-center bg-no-repeat after:pointer-events-none after:absolute after:inset-0 max-md:h-[min(100svh,844px)] max-md:min-h-[560px] max-md:bg-(image:--banner-mobile-image) max-md:after:bg-linear-to-b max-md:after:from-black/30 max-md:after:from-[13%] max-md:after:to-transparent max-md:after:to-[117%] md:mb-6 md:h-[clamp(520px,59.03vw,850px)] md:bg-(image:--banner-image) md:bg-[center_18%] md:after:bg-black/20',
   bannerContent:
-    'layout-gutter relative z-1 mx-0 mr-auto box-border flex h-full w-full flex-col max-md:items-center max-md:pt-[calc(var(--site-header-offset)+80px)] max-md:pb-[58px] max-md:text-center md:max-w-[600px] md:justify-center md:pt-[calc(var(--site-header-offset)+24px)] md:pb-16',
+    'layout-container relative z-1 box-border flex h-full flex-col max-md:items-center max-md:pt-[calc(var(--site-header-offset)+80px)] max-md:pb-[58px] max-md:text-center md:justify-center md:pt-[calc(var(--site-header-offset)+24px)] md:pb-16',
   bannerTitle:
-    'm-0 mb-5 max-w-[560px] font-(family-name:--font-unbounded) text-[32px] leading-[1.25] font-bold text-white max-md:max-w-[320px] md:mb-6 md:text-4xl md:leading-[1.15]',
+    'm-0 mb-5 font-(family-name:--font-unbounded) text-[32px] leading-[1.25] font-bold text-white max-md:max-w-[320px] md:mb-6 md:max-w-[520px] md:text-4xl md:leading-[1.15]',
   bannerDescription:
-    'm-0 max-w-[36rem] text-base leading-6 font-light text-white max-md:max-w-[340px] md:mb-8 md:font-normal md:leading-relaxed',
+    'm-0 text-base leading-6 font-light text-white max-md:max-w-[340px] md:mb-8 md:max-w-[520px] md:font-normal md:leading-relaxed',
   bannerButton: 'btn-primary max-md:mt-auto max-md:w-full max-md:rounded-[8px]',
 } as const;
 
