@@ -1,12 +1,13 @@
 export const catalogSection = {
   banner:
-    'relative left-1/2 mb-4 w-screen max-w-[100vw] -translate-x-1/2 overflow-hidden bg-cover bg-center bg-no-repeat after:pointer-events-none after:absolute after:inset-0 after:bg-black/20 max-md:h-[min(70dvh,520px)] max-md:bg-[center_22%] md:mb-6 md:h-[clamp(520px,59.03vw,850px)] md:bg-[center_18%]',
+    'relative left-1/2 mb-4 w-screen max-w-[100vw] -translate-x-1/2 overflow-hidden bg-cover bg-center bg-no-repeat after:pointer-events-none after:absolute after:inset-0 max-md:h-[min(100svh,844px)] max-md:min-h-[560px] max-md:bg-(image:--banner-mobile-image) max-md:after:bg-linear-to-b max-md:after:from-black/30 max-md:after:from-[13%] max-md:after:to-transparent max-md:after:to-[117%] md:mb-6 md:h-[clamp(520px,59.03vw,850px)] md:bg-(image:--banner-image) md:bg-[center_18%] md:after:bg-black/20',
   bannerContent:
-    'layout-gutter relative z-1 mx-0 mr-auto box-border flex h-full w-full max-w-[600px] flex-col justify-end pb-10 pt-[calc(var(--site-header-offset)+16px)] md:justify-center md:pt-[calc(var(--site-header-offset)+24px)] md:pb-16',
+    'layout-container relative z-1 box-border flex h-full flex-col max-md:items-center max-md:pt-[calc(var(--site-header-offset)+80px)] max-md:pb-[58px] max-md:text-center md:justify-center md:pt-[calc(var(--site-header-offset)+24px)] md:pb-16',
   bannerTitle:
-    'm-0 mb-3 max-w-[560px] font-(family-name:--font-unbounded) text-[28px] leading-[1.15] font-bold text-white md:mb-6 md:text-4xl',
+    'm-0 mb-5 font-(family-name:--font-unbounded) text-[32px] leading-[1.25] font-bold text-white max-md:max-w-[320px] md:mb-6 md:max-w-[520px] md:text-4xl md:leading-[1.15]',
   bannerDescription:
-    'm-0 mb-5 max-w-[36rem] text-sm leading-relaxed text-white md:mb-8 md:text-base',
+    'm-0 text-base leading-6 font-light text-white max-md:max-w-[340px] md:mb-8 md:max-w-[520px] md:font-normal md:leading-relaxed',
+  bannerButton: 'btn-primary max-md:mt-auto max-md:w-full max-md:rounded-[8px]',
 } as const;
 
 export const catalogPage = {
@@ -15,11 +16,11 @@ export const catalogPage = {
 } as const;
 
 export const catalogToolbar = {
-  root: 'mb-6 flex flex-col gap-3 md:mb-[60px] md:flex-row md:items-center md:justify-between',
-  controls: 'flex w-full items-center justify-between gap-2 md:w-auto md:justify-start md:gap-8',
+  root: 'mb-6 flex items-center justify-between gap-3 md:mb-[60px]',
+  controls: 'flex min-w-0 items-center gap-2 sm:gap-4 md:gap-8',
   control:
-    'inline-flex min-h-11 min-w-0 cursor-pointer items-center border-0 bg-transparent px-1 text-left text-sm md:max-w-none md:px-4 md:text-base [&_svg]:ml-1.5 [&_svg]:shrink-0 md:[&_svg]:ml-2.5',
-  stylesCount: 'text-sm font-light text-dark/70 md:text-base md:text-dark',
+    'inline-flex min-h-11 min-w-0 cursor-pointer items-center border-0 bg-transparent px-1 text-left text-base max-[359px]:text-sm md:max-w-none md:px-4 [&_svg]:ml-1.5 [&_svg]:shrink-0 md:[&_svg]:ml-2.5',
+  stylesCount: 'shrink-0 text-base font-light whitespace-nowrap text-dark max-[359px]:text-sm',
 } as const;
 
 export const catalogFilterPanel = {
@@ -46,7 +47,7 @@ export const catalogFilterPanel = {
 } as const;
 
 export const catalogGrid = {
-  root: 'grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3',
+  root: 'grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 md:gap-5',
 } as const;
 
 export const catalogProductCard = {
@@ -61,5 +62,5 @@ export const catalogProductCard = {
 export const catalogLoadMore = {
   root: 'mt-12 text-center md:mt-30',
   summary: 'mb-6 font-light md:mb-15',
-  button: 'btn-primary mx-auto',
+  button: 'btn-primary mx-auto max-md:w-full max-md:rounded-[8px]',
 } as const;

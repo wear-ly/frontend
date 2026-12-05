@@ -1,5 +1,6 @@
-import { api } from '../api';
-import { unwrapList } from '../api/unwrapList';
+import { api } from '@/store/api';
+import { fetchAllPages } from '@/store/api/fetchAllPages';
+import { unwrapList } from '@/store/api/unwrapList';
 import {
   Category,
   CategoryCreateInput,
@@ -7,7 +8,7 @@ import {
   Subcategory,
   SubcategoryCreateInput,
   SubcategoryUpdateInput,
-} from '../types';
+} from '@/store/types';
 
 const categoriesEndpoints = api.injectEndpoints({
   endpoints: (builder) => ({
@@ -42,8 +43,8 @@ const categoriesEndpoints = api.injectEndpoints({
 
     // Підкатегорії
     getSubcategories: builder.query<Subcategory[], void>({
-      query: () => '/api/categories/subcategories/',
-      transformResponse: (response: unknown) => unwrapList<Subcategory>(response),
+      queryFn: (_arg, _api, _extra, baseQuery) =>
+        fetchAllPages<Subcategory>(baseQuery, '/api/categories/subcategories/'),
     }),
     getSubcategoryById: builder.query<Subcategory, number>({
       query: (id) => `/api/categories/subcategories/${id}/`,
