@@ -1,6 +1,6 @@
-import { api } from '../api';
-import { fetchAllPages } from '../api/fetchAllPages';
-import { unwrapList } from '../api/unwrapList';
+import { api } from '@/store/api';
+import { fetchAllPages } from '@/store/api/fetchAllPages';
+import { unwrapList } from '@/store/api/unwrapList';
 import {
   Category,
   CategoryCreateInput,
@@ -8,7 +8,7 @@ import {
   Subcategory,
   SubcategoryCreateInput,
   SubcategoryUpdateInput,
-} from '../types';
+} from '@/store/types';
 
 const categoriesEndpoints = api.injectEndpoints({
   endpoints: (builder) => ({

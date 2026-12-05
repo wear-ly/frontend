@@ -1,6 +1,6 @@
-import { api } from '../api';
-import { fetchAllPages } from '../api/fetchAllPages';
-import { unwrapList } from '../api/unwrapList';
+import { api } from '@/store/api';
+import { fetchAllPages } from '@/store/api/fetchAllPages';
+import { unwrapList } from '@/store/api/unwrapList';
 import type {
   CatalogColor,
   CatalogSize,
@@ -8,7 +8,7 @@ import type {
   ProductImageRecord,
   ProductVariant,
   ProductVariantWrite,
-} from '../types';
+} from '@/store/types';
 
 export const catalogMetaEndpoints = api.injectEndpoints({
   endpoints: (builder) => ({

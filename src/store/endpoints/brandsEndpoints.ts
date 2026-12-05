@@ -1,6 +1,6 @@
-import { api } from '../api';
-import { fetchAllPages } from '../api/fetchAllPages';
-import type { Brand, BrandCreateInput, BrandUpdateInput } from '../types';
+import { api } from '@/store/api';
+import { fetchAllPages } from '@/store/api/fetchAllPages';
+import type { Brand, BrandCreateInput, BrandUpdateInput } from '@/store/types';
 
 const brandsEndpoints = api.injectEndpoints({
   endpoints: (builder) => ({

@@ -1,6 +1,6 @@
 import type { FetchArgs, FetchBaseQueryError } from '@reduxjs/toolkit/query';
 
-import { unwrapList } from './unwrapList';
+import { unwrapList } from '@/store/api/unwrapList';
 
 type ListBaseQueryResult = { data?: unknown; error?: FetchBaseQueryError };
 type ListBaseQuery = (
