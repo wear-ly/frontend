@@ -20,12 +20,14 @@ export default function CatalogBanner({ category }: CatalogBannerProps) {
       style={{ backgroundImage: `url(${image.src})` }}
       aria-label={image.alt}
     >
-      <div className={catalogSection.bannerContent}>
-        <h1 className={catalogSection.bannerTitle}>{title}</h1>
-        <p className={catalogSection.bannerDescription}>{description}</p>
-        <Link href="#catalog-products" className="btn-primary">
-          {shopNowLabel}
-        </Link>
+      <div className={catalogSection.bannerContainer}>
+        <div className={catalogSection.bannerContent}>
+          <h1 className={catalogSection.bannerTitle}>{title}</h1>
+          <p className={catalogSection.bannerDescription}>{description}</p>
+          <Link href="#catalog-products" className="btn-primary">
+            {shopNowLabel}
+          </Link>
+        </div>
       </div>
     </section>
   );
