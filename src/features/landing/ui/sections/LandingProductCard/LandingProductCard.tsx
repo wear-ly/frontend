@@ -14,29 +14,8 @@ type LandingProductCardProps = {
   price: string;
   imageClassName?: string;
   ctaLabel?: string;
-  variant?: 'landing' | 'catalog';
+  layout?: 'default' | 'catalog';
 };
-
-const cardVariants = {
-  landing: {
-    media: 'aspect-413/493',
-    imageLink: 'h-[78%]',
-    addToCart: 'right-3 bottom-3 md:right-4 md:bottom-4',
-    meta: 'flex items-start justify-between gap-3',
-    title: 'text-sm md:text-base',
-    price: 'text-sm md:text-base',
-    cta: 'h-10 w-fit bg-transparent',
-  },
-  catalog: {
-    media: 'aspect-171/305 md:aspect-413/493',
-    imageLink: 'h-[68.5%] md:h-[78%]',
-    addToCart: 'right-2 bottom-2 md:right-4 md:bottom-4',
-    meta: 'flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-3',
-    title: 'text-base',
-    price: 'text-base',
-    cta: 'h-12 w-full bg-[#fafafa] md:h-10 md:w-fit md:bg-transparent',
-  },
-} as const;
 
 export default function LandingProductCard({
   id,
@@ -46,20 +25,19 @@ export default function LandingProductCard({
   price,
   imageClassName = 'object-cover object-top',
   ctaLabel,
-  variant = 'landing',
+  layout = 'default',
 }: LandingProductCardProps) {
   const { t } = useTranslation();
-  const classes = cardVariants[variant];
+  const isCatalog = layout === 'catalog';
 
   return (
-    <article className="group flex w-full flex-col gap-3 md:gap-[19px]">
+    <article className="group flex w-full min-w-0 flex-col gap-3 md:gap-5 pb-[11px]">
       <div
-        className={`relative flex w-full items-center justify-center overflow-hidden bg-[#fafafa] ${classes.media}`}
+        className={`relative flex w-full items-center justify-center overflow-hidden bg-[#fafafa] ${
+          isCatalog ? 'aspect-171/305 md:aspect-413/493' : 'aspect-413/493'
+        }`}
       >
-        <Link
-          href={href}
-          className={`relative aspect-258/387 shrink-0 overflow-hidden ${classes.imageLink}`}
-        >
+        <Link href={href} className="relative aspect-258/387 h-[78%] shrink-0 overflow-hidden">
           <Image
             src={image.src}
             alt={image.alt}
@@ -73,22 +51,22 @@ export default function LandingProductCard({
           <WishlistButton
             productId={id}
             className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center border-none bg-transparent p-0 text-dark transition-transform hover:scale-110"
-            iconClassName="size-5"
+            iconClassName="size-6"
           />
         </div>
 
         <Link
           href={href}
-          className={`absolute z-1 flex size-12 items-center justify-center rounded-full border-none bg-black text-white no-underline transition-transform duration-200 hover:scale-105 md:size-[60px] ${classes.addToCart}`}
+          className="absolute right-3 bottom-3 z-1 flex size-12 items-center justify-center rounded-full border-none bg-black text-white no-underline transition-transform duration-200 hover:scale-105 md:right-4 md:bottom-4 md:size-[60px]"
           aria-label={t.landing.addToCart}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
-            viewBox="0 0 24 24"
+            viewBox="3.75 3.75 16.5 16.5"
             strokeWidth={1.5}
             stroke="currentColor"
-            className="size-6"
+            className="size-[16.5px]"
             aria-hidden
           >
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -96,28 +74,38 @@ export default function LandingProductCard({
         </Link>
       </div>
 
-      <div className="flex flex-col gap-3 md:gap-[19px]">
-        <div className={classes.meta}>
-          <Link href={href} className="min-w-0 no-underline hover:underline">
-            <h3
-              className={`m-0 font-(family-name:--font-unbounded) font-medium break-words text-dark ${classes.title}`}
-            >
-              {title}
-            </h3>
-          </Link>
-          <span
-            className={`shrink-0 font-(family-name:--font-unbounded) font-light text-dark ${classes.price}`}
+      <div
+        className={
+          isCatalog
+            ? 'md:flex md:items-start md:justify-between md:gap-3'
+            : 'flex items-start justify-between gap-3'
+        }
+      >
+        <Link href={href} title={title} className="block min-w-0 no-underline hover:underline">
+          <h3
+            className={`m-0 line-clamp-2 min-h-[2lh] font-(family-name:--font-unbounded) break-words text-dark md:text-base md:font-medium ${
+              isCatalog ? 'text-[15px] leading-5 font-semibold' : 'text-sm font-medium'
+            }`}
           >
-            {price}
-          </span>
-        </div>
-        <Link
-          href={href}
-          className={`inline-flex items-center justify-center rounded-[8px] border border-black px-4 font-(family-name:--font-unbounded) text-sm font-normal text-dark no-underline transition-colors hover:bg-black hover:text-white ${classes.cta}`}
-        >
-          {ctaLabel ?? t.landing.showMore}
+            {title}
+          </h3>
         </Link>
+        <span
+          className={`shrink-0 font-(family-name:--font-unbounded) font-light text-dark md:text-base ${
+            isCatalog ? 'mt-3 block text-base md:mt-0' : 'text-sm'
+          }`}
+        >
+          {price}
+        </span>
       </div>
+      <Link
+        href={href}
+        className={`inline-flex items-center justify-center rounded-[8px] border border-black bg-transparent px-4 font-(family-name:--font-unbounded) font-normal text-dark no-underline transition-colors hover:bg-black hover:text-white active:bg-black active:text-white ${
+          isCatalog ? 'h-12 w-full text-base md:w-fit' : 'h-10 w-fit text-sm'
+        }`}
+      >
+        {ctaLabel ?? t.landing.showMore}
+      </Link>
     </article>
   );
 }

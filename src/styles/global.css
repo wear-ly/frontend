@@ -4,6 +4,7 @@
   --font-sans: var(--font-pt-sans-caption), 'PT Sans Caption', sans-serif;
   --font-heading: var(--font-unbounded), 'Unbounded', sans-serif;
   --second-family: var(--font-unbounded), 'Unbounded', sans-serif;
+  --font-poppins: var(--font-poppins-src), 'Poppins', sans-serif;
 
   --color-white: #fff;
   --color-white-fa: #fafafa;

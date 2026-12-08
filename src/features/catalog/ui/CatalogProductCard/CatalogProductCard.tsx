@@ -47,7 +47,7 @@ export default function CatalogProductCard({ product }: CatalogProductCardProps)
       title={product.title}
       price={product.price}
       ctaLabel={t.catalog.viewDetails}
-      variant="catalog"
+      layout="catalog"
     />
   );
 }

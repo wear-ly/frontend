@@ -25,7 +25,7 @@ export default function CatalogBreadcrumbs({ items, variant = 'page' }: CatalogB
   return (
     <nav
       aria-label={t.product.aria.breadcrumb}
-      className={`flex flex-wrap items-center gap-1.5 text-sm leading-[1.2] md:gap-2 md:text-[16px] ${
+      className={`flex flex-wrap items-center gap-1.5 font-sans text-sm leading-[1.2] font-normal md:gap-2 md:text-[16px] ${
         isBanner ? 'text-white/80' : 'text-black/70'
       }`}
     >

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { PT_Sans_Caption, Unbounded } from 'next/font/google';
+import { Poppins, PT_Sans_Caption, Unbounded } from 'next/font/google';
 
 import '@/styles/global.css';
 import AppShell from './AppShell';
@@ -34,6 +34,12 @@ const unbounded = Unbounded({
   weight: ['300', '400', '500', '600', '700'],
 });
 
+const poppins = Poppins({
+  subsets: ['latin'],
+  variable: '--font-poppins-src',
+  weight: ['300', '400', '500', '600', '700'],
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -42,7 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${ptSansCaption.variable} ${unbounded.variable} ${ptSansCaption.className}`}
+      className={`${ptSansCaption.variable} ${unbounded.variable} ${poppins.variable} ${ptSansCaption.className}`}
     >
       <body className="flex min-h-screen flex-col">
         <Providers>

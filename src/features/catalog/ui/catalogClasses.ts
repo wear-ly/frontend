@@ -1,26 +1,28 @@
 export const catalogSection = {
   banner:
-    'relative left-1/2 mb-4 w-screen max-w-[100vw] -translate-x-1/2 overflow-hidden bg-cover bg-center bg-no-repeat after:pointer-events-none after:absolute after:inset-0 max-md:h-[min(100svh,844px)] max-md:min-h-[560px] max-md:bg-(image:--banner-mobile-image) max-md:after:bg-linear-to-b max-md:after:from-black/30 max-md:after:from-[13%] max-md:after:to-transparent max-md:after:to-[117%] md:mb-6 md:h-[clamp(520px,59.03vw,850px)] md:bg-(image:--banner-image) md:bg-[center_18%] md:after:bg-black/20',
+    'relative left-1/2 mb-12 w-screen max-w-[100vw] -translate-x-1/2 overflow-hidden bg-(image:--catalog-banner-image-mobile) bg-cover bg-center bg-no-repeat after:pointer-events-none after:absolute after:inset-0 max-md:h-dvh max-md:after:bg-linear-to-b max-md:after:from-black/30 max-md:after:from-[13%] max-md:after:to-transparent max-md:after:to-[117%] md:mb-6 md:h-[clamp(520px,59.03vw,850px)] md:bg-(image:--catalog-banner-image) md:bg-[center_18%] md:after:bg-black/20',
+  bannerContainer: 'layout-container relative z-1 box-border h-full',
   bannerContent:
-    'layout-container relative z-1 box-border flex h-full flex-col max-md:items-center max-md:pt-[calc(var(--site-header-offset)+80px)] max-md:pb-[58px] max-md:text-center md:justify-center md:pt-[calc(var(--site-header-offset)+24px)] md:pb-16',
+    'box-border flex h-full w-full flex-col max-md:items-center max-md:pt-[calc(var(--site-header-offset)+84px)] max-md:pb-[58px] max-md:text-center md:max-w-[600px] md:pt-[calc(var(--site-header-offset)+80px)] md:pb-16',
   bannerTitle:
-    'm-0 mb-5 font-(family-name:--font-unbounded) text-[32px] leading-[1.25] font-bold text-white max-md:max-w-[320px] md:mb-6 md:max-w-[520px] md:text-4xl md:leading-[1.15]',
+    'm-0 mb-3 max-w-[320px] font-(family-name:--font-unbounded) text-[32px] leading-[1.25] font-bold text-white md:max-w-[560px] md:text-4xl md:leading-[1.15]',
   bannerDescription:
-    'm-0 text-base leading-6 font-light text-white max-md:max-w-[340px] md:mb-8 md:max-w-[520px] md:font-normal md:leading-relaxed',
-  bannerButton: 'btn-primary max-md:mt-auto max-md:w-full max-md:rounded-[8px]',
+    'm-0 mb-5 max-w-[36rem] font-poppins text-base font-light text-white max-md:leading-6 md:mb-[42px] md:max-w-[413px] md:leading-relaxed',
+  bannerButton:
+    'max-md:mt-auto max-md:h-14 max-md:w-full max-md:bg-[#131118] max-md:font-(family-name:--font-unbounded) max-md:font-normal max-md:normal-case',
 } as const;
 
 export const catalogPage = {
   content: 'scroll-mt-[var(--site-header-offset)]',
-  breadcrumbs: 'mb-6 md:mb-8',
+  breadcrumbs: 'mb-6',
 } as const;
 
 export const catalogToolbar = {
-  root: 'mb-6 flex items-center justify-between gap-3 md:mb-[60px]',
-  controls: 'flex min-w-0 items-center gap-2 sm:gap-4 md:gap-8',
+  root: 'mb-6 flex h-[62px] items-center justify-between gap-3 md:h-auto',
+  controls: 'flex min-w-0 items-center gap-[27px] md:gap-8',
   control:
-    'inline-flex min-h-11 min-w-0 cursor-pointer items-center border-0 bg-transparent px-1 text-left text-base max-[359px]:text-sm md:max-w-none md:px-4 [&_svg]:ml-1.5 [&_svg]:shrink-0 md:[&_svg]:ml-2.5',
-  stylesCount: 'shrink-0 text-base font-light whitespace-nowrap text-dark max-[359px]:text-sm',
+    'inline-flex min-h-11 shrink-0 cursor-pointer items-center border-0 bg-transparent px-0 text-left font-(family-name:--font-unbounded) text-base font-normal text-dark md:px-4 [&_svg]:ml-1.5 [&_svg]:size-5 [&_svg]:shrink-0 md:[&_svg]:ml-2.5 md:[&_svg]:size-6',
+  stylesCount: 'shrink-0 font-poppins text-base font-light whitespace-nowrap text-dark',
 } as const;
 
 export const catalogFilterPanel = {
@@ -47,7 +49,7 @@ export const catalogFilterPanel = {
 } as const;
 
 export const catalogGrid = {
-  root: 'grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 md:gap-5',
+  root: 'grid grid-cols-2 gap-x-4 gap-y-4 md:grid-cols-3 md:gap-y-15 md:gap-x-5',
 } as const;
 
 export const catalogProductCard = {
@@ -60,7 +62,7 @@ export const catalogProductCard = {
 } as const;
 
 export const catalogLoadMore = {
-  root: 'mt-12 text-center md:mt-30',
-  summary: 'mb-6 font-light md:mb-15',
-  button: 'btn-primary mx-auto max-md:w-full max-md:rounded-[8px]',
+  root: 'mt-6 text-center md:mt-13',
+  summary: 'mb-6 font-light',
+  button: 'btn-primary mx-auto',
 } as const;
