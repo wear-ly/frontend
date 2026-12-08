@@ -2,7 +2,10 @@
 
 import { useMemo } from 'react';
 
-import { getCatalogBannerImageSrc } from '@/features/catalog/lib/catalogBanner';
+import {
+  getCatalogBannerImageSrc,
+  getCatalogBannerMobileImageSrc,
+} from '@/features/catalog/lib/catalogBanner';
 import type { CatalogScope } from '@/features/catalog/model/catalogCategory';
 import { useTranslation } from '@/i18n/useTranslation';
 
@@ -14,10 +17,12 @@ export function useCatalogBanner(category: CatalogScope) {
       return {
         image: {
           src: getCatalogBannerImageSrc(category),
+          mobileSrc: getCatalogBannerMobileImageSrc(category),
           alt: t.catalog.bannerImageAlt,
         },
         title: t.catalog.allBannerTitle,
         description: t.catalog.allBannerDescription,
+        mobileDescription: t.catalog.allBannerDescription,
         shopNowLabel: t.landing.shopNow,
       };
     }
@@ -25,10 +30,12 @@ export function useCatalogBanner(category: CatalogScope) {
     return {
       image: {
         src: getCatalogBannerImageSrc(category),
+        mobileSrc: getCatalogBannerMobileImageSrc(category),
         alt: t.catalog.categories[category].bannerImageAlt,
       },
       title: t.catalog.categories[category].bannerTitle,
       description: t.catalog.categories[category].bannerDescription,
+      mobileDescription: t.catalog.categories[category].bannerDescriptionMobile,
       shopNowLabel: t.landing.shopNow,
     };
   }, [category, t]);

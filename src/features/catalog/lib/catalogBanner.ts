@@ -8,3 +8,8 @@ export function getCatalogBannerImageSrc(category: CatalogScope) {
   if (category === 'all') return ALL_CATALOG_BANNER;
   return catalogCategoriesConfig[category].bannerImageSrc;
 }
+
+export function getCatalogBannerMobileImageSrc(category: CatalogScope) {
+  if (category === 'all') return ALL_CATALOG_BANNER;
+  return catalogCategoriesConfig[category].bannerMobileImageSrc;
+}
