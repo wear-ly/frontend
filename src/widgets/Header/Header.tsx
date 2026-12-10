@@ -111,7 +111,7 @@ export default function Header() {
       ) : null}
 
       <div
-        className={`mx-auto box-border flex h-[var(--site-header-height)] w-full max-w-[var(--layout-max-width)] items-center justify-between px-[var(--header-padding-x)] py-[var(--header-padding-y)] ${headerBarTextClass}`}
+        className={`mx-auto box-border flex h-[var(--site-header-height)] w-full max-w-[var(--layout-max-width)] items-center justify-between px-[var(--header-padding-x)] py-[var(--header-padding-y)] lg:pr-6 lg:pl-10 ${headerBarTextClass}`}
       >
         <div className="flex h-full min-w-0 items-center gap-3 lg:gap-24">
           <Logo />

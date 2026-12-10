@@ -1,5 +1,6 @@
-import { api } from '../api';
-import { unwrapList } from '../api/unwrapList';
+import { api } from '@/store/api';
+import { fetchAllPages } from '@/store/api/fetchAllPages';
+import { unwrapList } from '@/store/api/unwrapList';
 import type {
   CatalogColor,
   CatalogSize,
@@ -7,7 +8,7 @@ import type {
   ProductImageRecord,
   ProductVariant,
   ProductVariantWrite,
-} from '../types';
+} from '@/store/types';
 
 export const catalogMetaEndpoints = api.injectEndpoints({
   endpoints: (builder) => ({
@@ -16,12 +17,12 @@ export const catalogMetaEndpoints = api.injectEndpoints({
       transformResponse: (response: unknown) => unwrapList<CatalogColor>(response),
     }),
     getSizes: builder.query<CatalogSize[], void>({
-      query: () => '/api/sizes/',
-      transformResponse: (response: unknown) => unwrapList<CatalogSize>(response),
+      queryFn: (_arg, _api, _extra, baseQuery) =>
+        fetchAllPages<CatalogSize>(baseQuery, '/api/sizes/'),
     }),
     getProductVariants: builder.query<ProductVariant[], void>({
-      query: () => '/api/product-variants/?limit=2500',
-      transformResponse: (response: unknown) => unwrapList<ProductVariant>(response),
+      queryFn: (_arg, _api, _extra, baseQuery) =>
+        fetchAllPages<ProductVariant>(baseQuery, '/api/product-variants/'),
       providesTags: ['Product'],
     }),
     createProductVariant: builder.mutation<ProductVariant, ProductVariantWrite>({
@@ -40,8 +41,8 @@ export const catalogMetaEndpoints = api.injectEndpoints({
       invalidatesTags: ['Product'],
     }),
     getProductImages: builder.query<ProductImageRecord[], void>({
-      query: () => '/api/product-images/',
-      transformResponse: (response: unknown) => unwrapList<ProductImageRecord>(response),
+      queryFn: (_arg, _api, _extra, baseQuery) =>
+        fetchAllPages<ProductImageRecord>(baseQuery, '/api/product-images/'),
       providesTags: ['Product'],
     }),
     createProductImage: builder.mutation<
