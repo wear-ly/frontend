@@ -61,15 +61,9 @@ const ProfileForm = () => {
     setActiveTab(id);
   }
 
-  let displayName = '';
-
-  if (currentUser && typeof currentUser === 'object') {
-    const profile = currentUser as unknown as Record<string, unknown>;
-    const firstName = typeof profile.first_name === 'string' ? profile.first_name : '';
-    const lastName = typeof profile.last_name === 'string' ? profile.last_name : '';
-
-    displayName = [firstName, lastName].filter(Boolean).join(' ');
-  }
+  const firstName = currentUser?.first_name?.trim() ?? '';
+  const lastName = currentUser?.last_name?.trim() ?? '';
+  const displayName = [firstName, lastName].filter(Boolean).join(' ');
 
   return (
     <div className="mx-[3%]">
