@@ -927,6 +927,42 @@ const en = {
     hide: 'Hide',
     selectAll: 'Select all',
   },
+  leaveReview: {
+    title: 'Your review',
+    close: 'Close',
+    label: 'Your rating',
+    productCode: 'Product code',
+
+    commentTitle: 'Review comment',
+    quickReviewTitle: 'Choose quick review',
+    quickReviews: [
+      'Great quality for the price!',
+      'Love it! Exactly as described.',
+      '10/10, would buy again.',
+      'Looks even better in person.',
+      'No complaints at all.',
+      'Runs a bit small, so size up.',
+      'Fast shipping and well packaged. Recommend!',
+      'Fits true to size and super comfortable.',
+    ],
+    orWriteComment: 'Or write a comment',
+    commentPlaceholder: 'Write a comment',
+    maxCharacters: 'Max {current} / {total} characters',
+
+    addPhotoTitle: 'Add photo',
+    addPhotoDescription: 'Drag and drop files here or click the button. You can add up to 5 files in .jpg, .jpeg, .png format with a file size of up to 5MB',
+    addPhotoButton: 'Add photo',
+    addedPhoto: 'Added photo',
+
+    addVideoTitle: 'Add video',
+    addVideoDescription: 'Drag and drop files here or click the button. You can add up to 5 files in .mp4, .avi format with a file size of up to 5MB',
+    addVideoButton: 'Add video',
+    addedVideo: 'Added video',
+
+    submitReviewButton: 'Send comment',
+    sendingReview: 'Sending review...',
+    reviewSentSuccessfully: 'Your review sent successfully!',
+  },
 };
 
 export default en;

@@ -2,7 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useState } from 'react';
 
+import LeaveReviewModal from '@/features/reviews/ui/LeaveReviewModal/LeaveReviewModal';
 import { formatMessage, useTranslation } from '@/i18n/useTranslation';
 
 const REVIEW_COUNT = 24;
@@ -83,7 +85,7 @@ function RatingDistribution({ alt }: { alt: string }) {
   );
 }
 
-function ReviewSummary() {
+function ReviewSummary({ onWriteReview }: { onWriteReview: () => void }) {
   const { t } = useTranslation();
 
   return (
@@ -106,6 +108,7 @@ function ReviewSummary() {
 
         <button
           type="button"
+          onClick={onWriteReview}
           className="inline-flex h-11.25 w-full max-w-47.25 items-center justify-center rounded-lg border border-black bg-white-fa px-5 font-heading text-[14px] font-normal text-[#4d4d4d] transition-colors duration-200 hover:bg-[#f0f0f0]"
         >
           {t.product.reviews.writeReview}
@@ -173,15 +176,42 @@ function ReviewList() {
   );
 }
 
-export default function ProductReviews() {
-  const { t } = useTranslation();
+type ProductReviewProps = {
+  productImage: string;
+  productBrand: string;
+  productName: string;
+  productSize: string;
+  productCode: string;
+}
+
+export default function ProductReviews({
+  productImage,
+  productBrand,
+  productName,
+  productSize,
+  productCode,
+}: ProductReviewProps) {
+  const { t } = useTranslation(); 
+  const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
 
   return (
     <section className="mb-16 md:mb-24" aria-label={t.product.reviews.ariaLabel}>
       <div className="flex flex-col gap-10 xl:flex-row xl:items-start xl:gap-54.25">
-        <ReviewSummary />
+        <ReviewSummary 
+          onWriteReview={() => setIsReviewModalOpen(true)}
+          />
         <ReviewList />
       </div>
+
+        <LeaveReviewModal
+          isOpen={isReviewModalOpen}
+          onClose={() => setIsReviewModalOpen(false)}
+          productImage={productImage}
+          productBrand={productBrand}
+          productName={productName}
+          productSize={productSize}
+          productCode={productCode}
+        />
     </section>
   );
 }
