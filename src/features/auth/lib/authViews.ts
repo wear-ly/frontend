@@ -1,5 +1,10 @@
 export type AuthView =
-  'login' | 'register' | 'verify' | 'get-code' | 'reset-password-confirm' | 'welcome';
+  | 'login'
+  | 'register'
+  | 'verify'
+  | 'get-code'
+  | 'reset-password-confirm'
+  | 'welcome';
 
 export const authViews: AuthView[] = [
   'login',

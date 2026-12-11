@@ -11,7 +11,12 @@ import MyPromocodes from '@/features/profile/ui/ProfileForm/ProfileFormList/MyPr
 import { useTranslation } from '@/i18n/useTranslation';
 
 type Tab =
-  'return' | 'myPromocodes' | 'personalData' | 'myPurchases' | 'changePassword' | 'myBonuses';
+  | 'return'
+  | 'myPromocodes'
+  | 'personalData'
+  | 'myPurchases'
+  | 'changePassword'
+  | 'myBonuses';
 
 const ProfileFormList = () => {
   const { t } = useTranslation();
