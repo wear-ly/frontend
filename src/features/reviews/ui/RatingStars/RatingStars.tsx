@@ -20,12 +20,12 @@ export default function RatingStars({ rating, onRatingChange }: RatingStarsProps
 
         return (
           <FontAwesomeIcon
-          key={index}
-          icon={isActive ? filledStar : emptyStar}
-          onMouseEnter={() => setHoverRating(index + 1)}
-          onMouseLeave={() => setHoverRating(0)}
-          onClick={() => onRatingChange(index + 1)}
-          className="cursor-pointer"
+            key={index}
+            icon={isActive ? filledStar : emptyStar}
+            onMouseEnter={() => setHoverRating(index + 1)}
+            onMouseLeave={() => setHoverRating(0)}
+            onClick={() => onRatingChange(index + 1)}
+            className="cursor-pointer"
           />
         );
       })}

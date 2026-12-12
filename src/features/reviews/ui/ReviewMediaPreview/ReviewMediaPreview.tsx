@@ -14,13 +14,11 @@ export default function ReviewMediaPreview({
   if (files.length === 0) {
     return null;
   }
-  
-  return(
+
+  return (
     <div className="mt-5">
-      <p className="mt-2 mb-0 text-base font-normal leading-[1.2] text-gray">
-        {title}
-      </p>
-      
+      <p className="mt-2 mb-0 text-base font-normal leading-[1.2] text-gray">{title}</p>
+
       <div className="flex flex-wrap gap-4">
         {files.map((file, index) => (
           <div
@@ -36,10 +34,7 @@ export default function ReviewMediaPreview({
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <video
-                    src={fileUrls[index]}
-                    className="h-full w-full object-cover"
-                  />
+                  <video src={fileUrls[index]} className="h-full w-full object-cover" />
                 )}
               </>
             )}

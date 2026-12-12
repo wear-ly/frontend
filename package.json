@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "generate:landing-images": "node scripts/generate-landing-images.js",
-    "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
+    "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
