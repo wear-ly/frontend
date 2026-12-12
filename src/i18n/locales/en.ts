@@ -950,12 +950,14 @@ const en = {
     maxCharacters: 'Max {current} / {total} characters',
 
     addPhotoTitle: 'Add photo',
-    addPhotoDescription: 'Drag and drop files here or click the button. You can add up to 5 files in .jpg, .jpeg, .png format with a file size of up to 5MB',
+    addPhotoDescription:
+      'Drag and drop files here or click the button. You can add up to 5 files in .jpg, .jpeg, .png format with a file size of up to 5MB',
     addPhotoButton: 'Add photo',
     addedPhoto: 'Added photo',
 
     addVideoTitle: 'Add video',
-    addVideoDescription: 'Drag and drop files here or click the button. You can add up to 5 files in .mp4, .avi format with a file size of up to 5MB',
+    addVideoDescription:
+      'Drag and drop files here or click the button. You can add up to 5 files in .mp4, .avi format with a file size of up to 5MB',
     addVideoButton: 'Add video',
     addedVideo: 'Added video',
 

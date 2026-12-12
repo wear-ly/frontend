@@ -33,6 +33,8 @@ export default function FileUpload({
   useEffect(() => {
     const urls = files.map((file) => URL.createObjectURL(file));
 
+    // TODO: derive fileUrls with useMemo instead of syncing via effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setFileUrls(urls);
     return () => {
       urls.forEach((url) => URL.revokeObjectURL(url));
@@ -54,7 +56,7 @@ export default function FileUpload({
     setIsDragging(false);
 
     const droppedFiles = Array.from(event.dataTransfer.files);
-    
+
     const validFiles = droppedFiles.filter(
       (file) => allowedTypes.includes(file.type) && file.size <= maxFileSize,
     );
@@ -63,7 +65,7 @@ export default function FileUpload({
     const filesToAdd = validFiles.slice(0, availableSlots);
 
     onFilesChange([...files, ...filesToAdd]);
-  }
+  };
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFiles = Array.from(event.target.files ?? []);
@@ -88,26 +90,22 @@ export default function FileUpload({
       className={`mt-[42px] p-5 border rounded-lg transition-colors
         ${isDragging ? 'border-dark' : 'border-gray'}`}
     >
-      <div className="text-base font-normal leading-[1.2] text-dark">
-        {title}
-      </div>
-      <p className="mt-5 mb-0 text-base font-normal leading-[1.2] text-gray">
-        {description}
-      </p>
+      <div className="text-base font-normal leading-[1.2] text-dark">{title}</div>
+      <p className="mt-5 mb-0 text-base font-normal leading-[1.2] text-gray">{description}</p>
 
-      <input 
+      <input
         ref={fileInputRef}
         type="file"
         accept={accept}
         multiple
         hidden
-        onChange={handleFileChange} 
+        onChange={handleFileChange}
       />
 
       {files.length > 0 && (
         <div className="flex flex-wrap gap-4 mt-4 -mb-1">
           {files.map((file, index) => (
-            <div 
+            <div
               key={`${file.name}-${index}`}
               className="relative w-[102px] h-[102px] border border-gray rounded-sm overflow-hidden"
             >
@@ -118,26 +116,23 @@ export default function FileUpload({
                       src={fileUrls[index]}
                       alt={file.name}
                       className="h-full w-full object-cover"
-                    />                  
-                  ) : (
-                    <video  
-                      src={fileUrls[index]}
-                      className="h-full w-full object-cover"
                     />
+                  ) : (
+                    <video src={fileUrls[index]} className="h-full w-full object-cover" />
                   )}
 
-                  <button 
+                  <button
                     type="button"
                     onClick={() => {
-                      onFilesChange(files.filter((_, fileIndex) => fileIndex !== index),
-                      );
+                      onFilesChange(files.filter((_, fileIndex) => fileIndex !== index));
                     }}
-                      className="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center 
-                        rounded-full bg-dark/50 cursor-pointer backdrop-blur-[4px] hover:bg-dark/70"                      >
+                    className="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center 
+                        rounded-full bg-dark/50 cursor-pointer backdrop-blur-[4px] hover:bg-dark/70"
+                  >
                     <img src="/icons/delete.svg" alt="Delete photo" />
-                  </button>      
+                  </button>
                 </>
-              )}      
+              )}
             </div>
           ))}
         </div>
@@ -151,7 +146,6 @@ export default function FileUpload({
       >
         {buttonLabel}
       </button>
-
-    </div>  
+    </div>
   );
 }

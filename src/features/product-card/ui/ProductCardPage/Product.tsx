@@ -210,9 +210,8 @@ export default function Product() {
     [productVariants, sizesRaw],
   );
 
-  const selectedSizeName = sizeOptions.find(
-    (option) => option.id === Number(selectedVariant?.size),
-  )?.name ?? '';
+  const selectedSizeName =
+    sizeOptions.find((option) => option.id === Number(selectedVariant?.size))?.name ?? '';
 
   const colorOptions = useMemo(() => {
     if (!product) return [];
@@ -438,7 +437,7 @@ export default function Product() {
         }}
       />
 
-      <ProductReviews 
+      <ProductReviews
         productImage={showcaseImages.main.front.src}
         productBrand={brand?.name ?? ''}
         productName={product.name}

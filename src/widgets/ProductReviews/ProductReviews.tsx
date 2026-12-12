@@ -182,7 +182,7 @@ type ProductReviewProps = {
   productName: string;
   productSize: string;
   productCode: string;
-}
+};
 
 export default function ProductReviews({
   productImage,
@@ -191,27 +191,25 @@ export default function ProductReviews({
   productSize,
   productCode,
 }: ProductReviewProps) {
-  const { t } = useTranslation(); 
+  const { t } = useTranslation();
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
 
   return (
     <section className="mb-16 md:mb-24" aria-label={t.product.reviews.ariaLabel}>
       <div className="flex flex-col gap-10 xl:flex-row xl:items-start xl:gap-54.25">
-        <ReviewSummary 
-          onWriteReview={() => setIsReviewModalOpen(true)}
-          />
+        <ReviewSummary onWriteReview={() => setIsReviewModalOpen(true)} />
         <ReviewList />
       </div>
 
-        <LeaveReviewModal
-          isOpen={isReviewModalOpen}
-          onClose={() => setIsReviewModalOpen(false)}
-          productImage={productImage}
-          productBrand={productBrand}
-          productName={productName}
-          productSize={productSize}
-          productCode={productCode}
-        />
+      <LeaveReviewModal
+        isOpen={isReviewModalOpen}
+        onClose={() => setIsReviewModalOpen(false)}
+        productImage={productImage}
+        productBrand={productBrand}
+        productName={productName}
+        productSize={productSize}
+        productCode={productCode}
+      />
     </section>
   );
 }
