@@ -40,7 +40,7 @@ export function resolveProductCatalogCategory(args: {
   subcategoryName?: string;
   categoryIdBySlug: Map<string, number>;
   genders: Array<'male' | 'female' | 'unisex'>;
-}): CatalogCategory {
+}): CatalogListingSlug {
   const {
     productName,
     subcategoryCategoryId,
@@ -51,11 +51,15 @@ export function resolveProductCatalogCategory(args: {
   } = args;
 
   if (isFragranceSubcategory({ slug: subcategorySlug, name: subcategoryName })) {
-    return 'accessories';
+    return 'fragrances';
   }
 
   if (subcategoryCategoryId === categoryIdBySlug.get('accessories')) {
     return 'accessories';
+  }
+
+  if (subcategoryCategoryId === categoryIdBySlug.get('shoes')) {
+    return 'shoes';
   }
 
   if (genders.length > 0) {

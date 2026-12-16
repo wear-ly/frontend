@@ -210,6 +210,9 @@ export default function Product() {
     [productVariants, sizesRaw],
   );
 
+  const selectedSizeName =
+    sizeOptions.find((option) => option.id === Number(selectedVariant?.size))?.name ?? '';
+
   const colorOptions = useMemo(() => {
     if (!product) return [];
     return buildVariantColorOptions({
@@ -434,7 +437,13 @@ export default function Product() {
         }}
       />
 
-      <ProductReviews />
+      <ProductReviews
+        productImage={showcaseImages.main.front.src}
+        productBrand={brand?.name ?? ''}
+        productName={product.name}
+        productSize={selectedSizeName}
+        productCode={selectedVariant?.sku || String(product.id)}
+      />
 
       {relatedProducts.length > 0 ? (
         <div className="mb-16">

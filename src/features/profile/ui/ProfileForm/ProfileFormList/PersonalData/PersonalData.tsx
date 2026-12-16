@@ -1,9 +1,11 @@
 'use client';
 
 import { skipToken } from '@reduxjs/toolkit/query';
+import Image from 'next/image';
 import { useState } from 'react';
 
 import { useAuth } from '@/features/auth/hooks/useAuth';
+import FormInput from '@/features/profile/ui/ProfileForm/FormInput/FormInput';
 import { useTranslation } from '@/i18n/useTranslation';
 import {
   useGetProfileByIdQuery,
@@ -13,6 +15,7 @@ import {
 interface ProfileForm {
   first_name: string;
   last_name: string;
+  surname: string;
   birthday: string;
   phone: string;
 }
@@ -20,6 +23,7 @@ interface ProfileForm {
 type ProfileData = {
   first_name?: string | null;
   last_name?: string | null;
+  surname?: string | null;
   birthday?: string | null;
   phone?: string | null;
 };
@@ -28,6 +32,7 @@ function profileToForm(profile: ProfileData): ProfileForm {
   return {
     first_name: profile.first_name ?? '',
     last_name: profile.last_name ?? '',
+    surname: profile.surname ?? '',
     birthday: profile.birthday ?? '',
     phone: profile.phone ?? '',
   };
@@ -62,147 +67,167 @@ function PersonalDataForm({ profile, userId }: { profile: ProfileData; userId: n
 
   return (
     <>
-      <form onSubmit={handleSubmit}>
-        <p className="text-[20px] font-normal my-4">{t.profile.personalDataTitle}</p>
+      <form onSubmit={handleSubmit} className="max-w-[846px]">
+        <div className="flex flex-col gap-[26px] max-w-[846px] bg-[#FAFAFA] rounded-lg p-[21px]">
+          <div className="flex items-center gap-[14px]">
+            <p className="font-heading text-[20px] font-normal mb-0">
+              {t.profile.personalDataTitle}
+            </p>
+            <button
+              type="button"
+              aria-label={t.profile.personalDataTitle}
+              disabled
+              className="opacity-40 cursor-not-allowed"
+            >
+              <Image src="/images/catalog/Edit.svg" alt="" width={24} height={24} />
+            </button>
+          </div>
 
-        <div className="flex">
-          <div className="flex flex-col mr-2">
-            <label htmlFor="firstName">{t.profile.firstName}</label>
-            <input
+          <div className="flex gap-[20px]">
+            <FormInput
               id="firstName"
               name="first_name"
               type="text"
-              className="w-[413px] border border-[#222] rounded-lg p-2 my-2"
+              label={t.profile.firstName}
               value={form.first_name}
               onChange={handleChange}
+              placeholder={t.profile.firstNamePlaceholder}
             />
-          </div>
-
-          <div className="flex flex-col mr-2">
-            <label htmlFor="lastName">{t.profile.lastName}</label>
-            <input
+            <FormInput
               id="lastName"
               name="last_name"
               type="text"
+              label={t.profile.lastName}
               value={form.last_name}
               onChange={handleChange}
-              className="w-[413px] border border-[#222] rounded-lg p-2 my-2"
+              placeholder={t.profile.lastNamePlaceholder}
             />
           </div>
-        </div>
-
-        <div className="flex">
-          <div className="flex flex-col mr-2">
-            <label htmlFor="phoneNumber">{t.profile.phoneNumber}</label>
-            <input
-              id="phoneNumber"
-              name="phone"
-              type="tel"
-              value={form.phone}
+          <div className="flex gap-[20px]">
+            <FormInput
+              id="middleName"
+              name="surname"
+              type="text"
+              label={t.profile.middleName}
+              value={form.surname}
               onChange={handleChange}
-              className="w-[413px] border border-[#222] rounded-lg p-2 my-2"
+              placeholder={t.profile.middleNamePlaceholder}
             />
-          </div>
-
-          <div className="flex flex-col mr-2">
-            <label htmlFor="birthday">{t.profile.birthday}</label>
-            <input
+            <FormInput
               id="birthday"
               name="birthday"
               type="text"
+              label={t.profile.birthday}
               value={form.birthday}
               onChange={handleChange}
-              className="w-[413px] border border-[#222] rounded-lg p-2 my-2"
+              placeholder={t.profile.birthdayPlaceholder}
             />
           </div>
-        </div>
 
-        <div className="flex">
-          <div className="flex flex-col mr-2">
-            <label htmlFor="gender">{t.profile.gender}</label>
-            <input
+          <div className="flex gap-[20px]">
+            <FormInput
               id="gender"
               name="gender"
               type="text"
+              label={t.profile.gender}
               onChange={handleChange}
-              className="w-[413px] border border-[#222] rounded-lg p-2 my-2"
+              placeholder={t.profile.genderPlaceholder}
             />
-          </div>
-
-          <div className="flex flex-col mr-2">
-            <label htmlFor="city">{t.profile.city}</label>
-            <input
-              id="city"
-              name="city"
-              type="text"
-              className="w-[413px] border border-[#222] rounded-lg p-2 my-2"
+            <FormInput
+              id="phoneNumber"
+              name="phone"
+              type="tel"
+              label={t.profile.phoneNumber}
+              value={form.phone}
+              onChange={handleChange}
+              placeholder={t.profile.phoneNumberPlaceholder}
             />
           </div>
         </div>
 
-        <p className="text-[20px] font-normal my-4 py-[15px]">{t.profile.sizes}</p>
-
-        <div className="flex">
-          <div className="flex flex-col mr-2">
-            <label htmlFor="clothing_size">{t.profile.clothing}</label>
-            <input
-              id="clothing"
-              type="text"
-              name="clothing_size"
-              onChange={handleChange}
-              className="w-[413px] border border-[#222] rounded-lg p-2 my-2"
-            />
+        <div className="flex flex-col gap-[26px] max-w-[846px] rounded-lg p-[22px] pb-[18px] mt-[24px]">
+          <div className="flex items-center gap-[14px]">
+            <p className="font-heading text-[20px] font-normal mb-0">{t.profile.sizes}</p>
+            <button
+              type="button"
+              aria-label={t.profile.sizes}
+              disabled
+              className="opacity-40 cursor-not-allowed"
+            >
+              <Image src="/images/catalog/Edit.svg" alt="" width={24} height={24} />
+            </button>
           </div>
 
-          <div className="flex flex-col mr-2">
-            <label htmlFor="shoe_size">{t.profile.shoeSize}</label>
-            <input
+          <div className="flex gap-[20px]">
+            <FormInput
+              id="clothing"
+              name="clothing_size"
+              type="text"
+              label={t.profile.clothing}
+              onChange={handleChange}
+              placeholder={t.profile.clothingPlaceholder}
+            />
+            <FormInput
               id="shoe_size"
               name="shoe_size"
               type="text"
+              label={t.profile.shoeSize}
               onChange={handleChange}
-              className="w-[413px] border border-[#222] rounded-lg p-2 my-2"
+              placeholder={t.profile.shoeSizePlaceholder}
             />
           </div>
         </div>
 
-        <p className="text-[20px] font-normal my-4">{t.profile.accountDetails}</p>
+        <div className="flex flex-col gap-[26px] max-w-[846px] rounded-lg p-[22px]">
+          <div className="flex items-center gap-[14px]">
+            <p className="font-heading text-[20px] font-normal mb-0">{t.profile.accountDetails}</p>
+            <button
+              type="button"
+              aria-label={t.profile.accountDetails}
+              disabled
+              className="opacity-40 cursor-not-allowed"
+            >
+              <Image src="/images/catalog/Edit.svg" alt="" width={24} height={24} />
+            </button>
+          </div>
 
-        <div className="flex">
-          <div className="flex flex-col mr-2">
-            <label htmlFor="email">{t.profile.email}</label>
-            <input
+          <div className="flex gap-[20px]">
+            <FormInput
               id="email"
-              type="email"
               name="email"
+              type="email"
+              label={t.profile.email}
               onChange={handleChange}
-              className="w-[413px] border border-[#222] rounded-lg p-2 my-2"
+              placeholder={t.profile.emailPlaceholder}
+            />
+            <FormInput
+              id="password"
+              name="password"
+              type="password"
+              label={t.profile.password}
+              placeholder={t.profile.passwordPlaceholder}
             />
           </div>
-
-          <div className="flex flex-col mr-2">
-            <label htmlFor="password">{t.profile.password}</label>
-            <input className="w-[413px] border border-[#222] rounded-lg p-2 my-2" />
-          </div>
         </div>
-        <div className="flex justify-center items-center my-10">
+
+        <div className="flex justify-center items-center mt-13 max-w-[846px]">
           <button
-            className="border border-[#222] bg-[#222]  text-white p-4 rounded-lg"
+            className="btn-primary normal-case font-poppins w-[140px] p-[12px]"
             type="submit"
             disabled={isUpdating}
           >
             {isUpdating ? t.common.saving : t.profile.saveChanges}
           </button>
         </div>
-        <div className="flex flex-row flex-1 border border-[#CF000059] p-3 rounded-lg my-15 justify-between">
-          <div className="">
-            <p className="text-[16px] text-[#C0392B] ">{t.profile.deleteAccountTitle}</p>
-            <p className="text-[14px] text-[#9A9A97] max-w-[72%]">
+        <div className="flex flex-row flex-1 border border-[#CF000059] py-[12px] p-[12px] rounded-[12px] my-20 justify-between">
+          <div>
+            <p className="text-[16px] text-[#C0392B] mb-[12px]">{t.profile.deleteAccountTitle}</p>
+            <p className="text-[16px] text-[#9A9A97] leading-[18px] max-w-[72%] m-0">
               {t.profile.deleteAccountWarning}
             </p>
           </div>
           <button
-            className="border border-[#DA000066] px-5 py-3 text-[#C0392B] text-[14px] rounded-lg self-center"
+            className="border border-[#DA000066] px-[10px] py-[13px] text-[#C0392B] text-[16px] rounded-lg self-center"
             type="button"
           >
             {t.profile.deleteAccountTitle}

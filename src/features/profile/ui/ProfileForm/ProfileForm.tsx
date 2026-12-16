@@ -5,7 +5,6 @@ import { ReactNode, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import { useAuth } from '@/features/auth/hooks/useAuth';
-import { useSessionEmail } from '@/features/auth/hooks/useSessionEmail';
 import {
   bell,
   exit,
@@ -13,12 +12,12 @@ import {
   orders,
   user,
 } from '@/features/profile/ui/ProfileForm/icon/ProfileIcon';
+import MenuItem from '@/features/profile/ui/ProfileForm/MenuItem/MenuItem';
 import OrderFormList from '@/features/profile/ui/ProfileForm/OrderFormList/OrderFormList';
 import ProfileFormList from '@/features/profile/ui/ProfileForm/ProfileFormList/ProfileFormList';
 import { useTranslation } from '@/i18n/useTranslation';
 import { selectCurrentUser } from '@/store/slices/userSlice';
 
-import styles from './Profile.module.scss';
 import AddressesList from '@/features/profile/ui/ProfileForm/AddressesList/AddressesList';
 import MyBonuses from '@/features/profile/ui/ProfileForm/ProfileFormList/MyBonuses/MyBonuses';
 
@@ -27,7 +26,6 @@ type MenuId = 'profile' | 'bonuses' | 'orders' | 'addresses' | 'notifications' |
 const ProfileForm = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const { email: hookEmail } = useSessionEmail();
   const { logoutUser } = useAuth();
   const currentUser = useSelector(selectCurrentUser);
 
@@ -63,45 +61,27 @@ const ProfileForm = () => {
     setActiveTab(id);
   }
 
-  let nameToDisplay = '';
-
-  // 1. Сначала ищем данные во вложенном объекте user (для Google)
-  if (currentUser && typeof currentUser === 'object' && 'user' in currentUser) {
-    const nestedUser = currentUser.user as Record<string, unknown> | null;
-    if (nestedUser && typeof nestedUser === 'object') {
-      const googleName = typeof nestedUser.username === 'string' ? nestedUser.username : '';
-      const googleFirstName =
-        typeof nestedUser.first_name === 'string' ? nestedUser.first_name : '';
-      const googleEmail = typeof nestedUser.email === 'string' ? nestedUser.email : '';
-
-      nameToDisplay = googleFirstName || googleName || googleEmail.split('@')[0] || '';
-    }
-  }
-
-  // 2. Если в Redux ничего не нашлось, падаем на стандартный email из хука (для обычной почты)
-  if (!nameToDisplay && typeof hookEmail === 'string' && hookEmail) {
-    nameToDisplay = hookEmail.split('@')[0];
-  }
-
-  // 3. Если вообще всё пусто, берем заглушку из локализации
-  const displayName = nameToDisplay || t.account.user;
+  const firstName = currentUser?.first_name?.trim() ?? '';
+  const lastName = currentUser?.last_name?.trim() ?? '';
+  const displayName = [firstName, lastName].filter(Boolean).join(' ');
 
   return (
-    <div className={styles.headerProfile}>
-      <div className={styles.main}>
-        <div className={styles.nameUser}>
+    <div className="mx-[3%]">
+      <div className="flex items-center justify-start px-[39px] gap-[12px] h-[15vh] border-t border-b border-black/40">
+        <div className="mr-[3%] w-[216px] text-[#4d4d4d]">
           <div>{t.account.hello}</div>
-          <span className={styles.user}>{displayName}</span>
+          {displayName && (
+            <span className="block text-black text-[32px] font-bold truncate">{displayName}</span>
+          )}
         </div>
         {listMain.map((value) => (
-          <div
+          <MenuItem
             key={value.id}
-            className={activeMenuId === value.id ? styles.listItemMainActive : styles.listItemMain}
+            icon={value.icon}
+            name={value.name}
+            isActive={activeMenuId === value.id}
             onClick={() => handleMenuClick(value.id)}
-          >
-            {value.icon}
-            {value.name}
-          </div>
+          />
         ))}
       </div>
       {tabMenuContent[activeTab]}

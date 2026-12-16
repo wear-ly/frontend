@@ -27,10 +27,11 @@ export function useGoogleAuth() {
       logTokenExpirations(result.access, result.refresh);
       dispatch(setToken(result.access));
 
-      const user = await fetchCurrentUser().unwrap();
-      if (user.email) {
-        saveUserEmail(user.email);
-        dispatch(setAuthEmail(user.email));
+      const profile = await fetchCurrentUser().unwrap();
+      const email = profile.user?.email;
+      if (email) {
+        saveUserEmail(email);
+        dispatch(setAuthEmail(email));
       }
 
       await syncGuestFavorites();

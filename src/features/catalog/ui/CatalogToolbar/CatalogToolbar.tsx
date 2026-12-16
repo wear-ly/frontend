@@ -20,12 +20,8 @@ export default function CatalogToolbar({
   return (
     <div className={catalogToolbar.root}>
       <div className={catalogToolbar.controls}>
-        <button
-          type="button"
-          className={`${catalogToolbar.control} min-w-0 max-w-[52%] md:max-w-none`}
-          onClick={onFilterClick}
-        >
-          <span className="min-w-0 truncate">{t.catalog.sort}</span>
+        <button type="button" className={catalogToolbar.control} onClick={onFilterClick}>
+          <span>{t.catalog.sort}</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"

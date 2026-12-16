@@ -14,6 +14,7 @@ type LandingProductCardProps = {
   price: string;
   imageClassName?: string;
   ctaLabel?: string;
+  layout?: 'default' | 'catalog';
 };
 
 export default function LandingProductCard({
@@ -24,12 +25,18 @@ export default function LandingProductCard({
   price,
   imageClassName = 'object-cover object-top',
   ctaLabel,
+  layout = 'default',
 }: LandingProductCardProps) {
   const { t } = useTranslation();
+  const isCatalog = layout === 'catalog';
 
   return (
-    <article className="group flex w-full flex-col gap-3 md:gap-[19px]">
-      <div className="relative flex aspect-413/493 w-full items-center justify-center overflow-hidden bg-[#fafafa]">
+    <article className="group flex w-full min-w-0 flex-col gap-3 md:gap-5 pb-[11px]">
+      <div
+        className={`relative flex w-full items-center justify-center overflow-hidden bg-[#fafafa] ${
+          isCatalog ? 'aspect-171/305 md:aspect-413/493' : 'aspect-413/493'
+        }`}
+      >
         <Link href={href} className="relative aspect-258/387 h-[78%] shrink-0 overflow-hidden">
           <Image
             src={image.src}
@@ -44,7 +51,7 @@ export default function LandingProductCard({
           <WishlistButton
             productId={id}
             className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center border-none bg-transparent p-0 text-dark transition-transform hover:scale-110"
-            iconClassName="size-5"
+            iconClassName="size-6"
           />
         </div>
 
@@ -56,10 +63,10 @@ export default function LandingProductCard({
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
-            viewBox="0 0 24 24"
+            viewBox="3.75 3.75 16.5 16.5"
             strokeWidth={1.5}
             stroke="currentColor"
-            className="size-6"
+            className="size-[16.5px]"
             aria-hidden
           >
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -67,24 +74,38 @@ export default function LandingProductCard({
         </Link>
       </div>
 
-      <div className="flex flex-col gap-3 md:gap-[19px]">
-        <div className="flex items-start justify-between gap-3">
-          <Link href={href} className="min-w-0 no-underline hover:underline">
-            <h3 className="m-0 font-(family-name:--font-unbounded) text-sm font-medium break-words text-dark md:text-base">
-              {title}
-            </h3>
-          </Link>
-          <span className="shrink-0 font-(family-name:--font-unbounded) text-sm font-light text-dark md:text-base">
-            {price}
-          </span>
-        </div>
-        <Link
-          href={href}
-          className="inline-flex h-10 w-fit items-center justify-center rounded-[8px] border border-black bg-transparent px-4 font-(family-name:--font-unbounded) text-sm font-normal text-dark no-underline transition-colors hover:bg-black hover:text-white"
-        >
-          {ctaLabel ?? t.landing.showMore}
+      <div
+        className={
+          isCatalog
+            ? 'md:flex md:items-start md:justify-between md:gap-3'
+            : 'flex items-start justify-between gap-3'
+        }
+      >
+        <Link href={href} title={title} className="block min-w-0 no-underline hover:underline">
+          <h3
+            className={`m-0 line-clamp-2 min-h-[2lh] font-(family-name:--font-unbounded) break-words text-dark md:text-base md:font-medium ${
+              isCatalog ? 'text-[15px] leading-5 font-semibold' : 'text-sm font-medium'
+            }`}
+          >
+            {title}
+          </h3>
         </Link>
+        <span
+          className={`shrink-0 font-(family-name:--font-unbounded) font-light text-dark md:text-base ${
+            isCatalog ? 'mt-3 block text-base md:mt-0' : 'text-sm'
+          }`}
+        >
+          {price}
+        </span>
       </div>
+      <Link
+        href={href}
+        className={`inline-flex items-center justify-center rounded-[8px] border border-black bg-transparent px-4 font-(family-name:--font-unbounded) font-normal text-dark no-underline transition-colors hover:bg-black hover:text-white active:bg-black active:text-white ${
+          isCatalog ? 'h-12 w-full text-base md:w-fit' : 'h-10 w-fit text-sm'
+        }`}
+      >
+        {ctaLabel ?? t.landing.showMore}
+      </Link>
     </article>
   );
 }

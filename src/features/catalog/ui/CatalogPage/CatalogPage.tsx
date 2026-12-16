@@ -149,7 +149,7 @@ export default function CatalogPage({ category }: CatalogPageProps) {
   ]);
 
   return (
-    <div className="mb-12 md:mb-20">
+    <div className="mb-12 md:mb-30">
       <CatalogBanner category={bannerCategory} />
 
       <div className={catalogPage.breadcrumbs}>

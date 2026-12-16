@@ -4,12 +4,14 @@
   --font-sans: var(--font-pt-sans-caption), 'PT Sans Caption', sans-serif;
   --font-heading: var(--font-unbounded), 'Unbounded', sans-serif;
   --second-family: var(--font-unbounded), 'Unbounded', sans-serif;
+  --font-poppins: var(--font-poppins-src), 'Poppins', sans-serif;
 
   --color-white: #fff;
   --color-white-fa: #fafafa;
   --color-black: #000;
   --color-blue: #2563eb;
   --color-gray: #a4a1aa;
+  --color-gray-dark: #646464;
   --color-dark: #131118;
   --color-error: #dc2626;
   --color-success: #07ac0b;

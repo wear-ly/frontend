@@ -36,24 +36,19 @@ export default function MyAccount({
     openAuth('login');
   };
 
-  // 1. Проверяем буквы из стандартного хука
-  let firstLetter = hookInitials || (typeof hookEmail === 'string' ? hookEmail[0] : '') || '';
+  // 1. Беремо first_name + last_name із профілю (напр. "VD" для Victoria Doroshko)
+  const firstInitial = currentUser?.first_name?.trim()[0] ?? '';
+  const lastInitial = currentUser?.last_name?.trim()[0] ?? '';
+  const nameInitials = `${firstInitial}${lastInitial}`;
 
-  // 2. Если хук пустой (как в случае с Google), достаем данные из вложенного объекта currentUser.user
-  if (!firstLetter && currentUser && typeof currentUser === 'object' && 'user' in currentUser) {
-    const nestedUser = currentUser.user as Record<string, unknown> | null;
+  // 2. Якщо імені/прізвища немає — 2 літери з email (через getUserInitials у хуку)
+  const emailFallback =
+    hookInitials || (typeof hookEmail === 'string' ? hookEmail.slice(0, 2) : '');
 
-    if (nestedUser && typeof nestedUser === 'object') {
-      const googleEmail = typeof nestedUser.email === 'string' ? nestedUser.email : '';
-      const googleName = typeof nestedUser.username === 'string' ? nestedUser.username : '';
-      const googleFirstName =
-        typeof nestedUser.first_name === 'string' ? nestedUser.first_name : '';
+  // 3. Останній резерв — email із current-user
+  const profileEmail = currentUser?.user?.email ?? '';
 
-      firstLetter = googleFirstName[0] || googleName[0] || googleEmail[0] || '';
-    }
-  }
-
-  const finalInitials = firstLetter.trim().toUpperCase();
+  const finalInitials = (nameInitials || emailFallback || profileEmail.slice(0, 2)).toUpperCase();
   const showInitials = hasSession && isAuthenticated && Boolean(finalInitials);
 
   return (

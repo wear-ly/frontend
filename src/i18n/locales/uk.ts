@@ -104,6 +104,7 @@ const uk: Dictionary = {
         bannerTitle: 'Відкрийте свій фірмовий стиль',
         bannerDescription:
           'Увійдіть у світ сучасного чоловічого одягу, де кожна деталь віддзеркалює впевненість. Відкрийте вишукану базу та позачасові речі, створені, щоб підняти ваш повсякденний образ.',
+        bannerMobileDescription: 'Позачасова вишукана база для впевненого щоденного образу',
       },
       women: {
         navLabel: 'Жінкам',
@@ -112,6 +113,7 @@ const uk: Dictionary = {
         bannerTitle: 'Створено для кожного вашого моменту',
         bannerDescription:
           'Сучасні силуети. Легка впевненість. Гардероб, який відчувається цілком вашим. Відкрийте ретельно дібраний жіночий одяг, що приносить стиль у повсякденність — від розслабленої бази до акцентних речей, які виділяються.',
+        bannerMobileDescription: 'Ретельно дібраний жіночий одяг для вашого щоденного образу',
       },
       accessories: {
         navLabel: 'Аксесуари',
@@ -120,6 +122,7 @@ const uk: Dictionary = {
         bannerTitle: 'Аксесуари, що визначають вас',
         bannerDescription:
           'Відкрийте деталі, що завершують образ. Від щоденної бази до акцентних речей — знайдіть нові улюблені.',
+        bannerMobileDescription: 'Знайдіть нові улюблені серед базових і акцентних речей',
       },
       fragrances: {
         navLabel: 'Парфуми',
@@ -128,6 +131,7 @@ const uk: Dictionary = {
         bannerTitle: 'Відкрийте суть розкоші',
         bannerDescription:
           'Аромати, що говорять емоціями, а не словами. Кожен аромат — це подорож, створена з рідкісних інгредієнтів і вічної майстерності, щоб пробудити почуття та розповісти вашу історію без жодного слова.',
+        bannerMobileDescription: 'Вишукані аромати, що доповнять ваш стиль і будь-яку подію.',
       },
       shoes: {
         navLabel: 'Взуття',
@@ -136,6 +140,8 @@ const uk: Dictionary = {
         bannerTitle: 'Знайдіть свою наступну улюблену пару',
         bannerDescription:
           'Оберіть стилі для кожного кроку. Позачасові речі та нові улюблені, створені рухатися разом із вами.',
+        bannerMobileDescription:
+          'Позачасова база та сучасні силуети, створені рухатися разом із вами',
       },
     },
   },
@@ -632,17 +638,28 @@ const uk: Dictionary = {
     orderFormList: 'Список замовлень',
     personalDataTitle: 'Особисті дані',
     firstName: "Ім'я",
+    firstNamePlaceholder: 'Іван',
     lastName: 'Прізвище',
+    lastNamePlaceholder: 'Коваль',
+    middleName: 'По батькові',
+    middleNamePlaceholder: 'Петрович',
     phoneNumber: 'Номер телефону',
+    phoneNumberPlaceholder: '743043455',
     birthday: 'Дата народження',
+    birthdayPlaceholder: '23.06.1999',
     gender: 'Стать',
+    genderPlaceholder: 'Чоловік',
     city: 'Місто',
     sizes: 'Розміри',
     clothing: 'Одяг',
+    clothingPlaceholder: 'M',
     shoeSize: 'Розмір взуття (EU)',
+    shoeSizePlaceholder: '43',
     accountDetails: 'Дані облікового запису',
     email: 'Email',
+    emailPlaceholder: 'ivankoval@gmail.com',
     password: 'Пароль',
+    passwordPlaceholder: '**********',
     saveChanges: 'Зберегти зміни',
     deleteAccountTitle: 'Видалити обліковий запис',
     deleteAccountWarning:
@@ -914,6 +931,44 @@ const uk: Dictionary = {
     delete: 'Видалити',
     hide: 'Сховати',
     selectAll: 'Обрати все',
+  },
+  leaveReview: {
+    title: 'Ваш відгук',
+    close: 'Закрити',
+    label: 'Ваша оцінка',
+    productCode: 'Код продукту',
+
+    commentTitle: 'Текст відгуку',
+    quickReviewTitle: 'Оберіть готову відповідь',
+    quickReviews: [
+      'Чудова якість за таку ціну!',
+      'В захваті! Точно як в описі.',
+      '10 з 10, купив(ла) б ще раз.',
+      'Вживу виглядає ще краще.',
+      'Жодних нарікань.',
+      'Трохи маломірить, краще брати на розмір більше.',
+      'Швидка доставка та гарне пакування. Рекомендую!',
+      'Іде розмір у розмір і дуже зручно.',
+    ],
+    orWriteComment: 'Або напишіть коментар',
+    commentPlaceholder: 'Напишіть коментар',
+    maxCharacters: 'Максимум {current} / {total} символів',
+
+    addPhotoTitle: 'Додайте фото',
+    addPhotoDescription:
+      'Перетягніть файли сюди або натисніть кнопку. Ви можете додати до 5 файлів у форматі .jpg, .jpeg, .png розміром файлу до 5МБ',
+    addPhotoButton: 'Додати файл',
+    addedPhoto: 'Додані фото',
+
+    addVideoTitle: 'Додайте відео',
+    addVideoDescription:
+      'Перетягніть файли сюди або натисніть кнопку. Ви можете додати до 5 файлів у форматі .mp4, .avi розміром файлу до 5МБ',
+    addVideoButton: 'Додати файл',
+    addedVideo: 'Додані відео',
+
+    submitReviewButton: 'Залишити відгук',
+    sendingReview: 'Надсилання відгуку...',
+    reviewSentSuccessfully: 'Ваш відгук успішно надіслано!',
   },
 };
 

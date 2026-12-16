@@ -4,6 +4,7 @@ import {
   TokenRefreshResponse,
   RegisterInput,
   User,
+  Profile,
   GoogleAuthInput,
   PasswordChangeInput,
   PasswordResetInput,
@@ -32,8 +33,8 @@ export const authEndpoints = api.injectEndpoints({
       invalidatesTags: ['User'],
     }),
 
-    // Поточний користувач
-    getCurrentUser: builder.query<User, void>({
+    // Поточний користувач — бекенд повертає Profile з вкладеним user
+    getCurrentUser: builder.query<Profile, void>({
       query: () => '/api/users/current-user/',
       providesTags: ['User'], // Тегуємо цей запит
     }),

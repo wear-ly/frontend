@@ -102,6 +102,7 @@ const en = {
         bannerTitle: 'Discover Your Signature Style',
         bannerDescription:
           'Step into a world of modern menswear, where every detail reflects confidence. Explore refined essentials and timeless pieces designed to elevate your everyday look.',
+        bannerMobileDescription: 'Timeless, refined essentials for a confident everyday look',
       },
       women: {
         navLabel: 'Women',
@@ -110,6 +111,7 @@ const en = {
         bannerTitle: 'Made for Your Every Moment',
         bannerDescription:
           'Modern silhouettes. Effortless confidence. A wardrobe that feels entirely yours. Discover carefully selected womenswear designed to bring style into your everyday — from relaxed essentials to statement pieces that stand out.',
+        bannerMobileDescription: 'Carefully selected womenswear for your everyday look',
       },
       accessories: {
         navLabel: 'Accessories',
@@ -118,6 +120,7 @@ const en = {
         bannerTitle: 'Accessories that define you',
         bannerDescription:
           'Discover the details that complete your look. From everyday essentials to statement pieces, find your new favorites.',
+        bannerMobileDescription: 'Find your new favorites among essentials and statement pieces',
       },
       fragrances: {
         navLabel: 'Parfumes',
@@ -126,6 +129,8 @@ const en = {
         bannerTitle: 'Discover the Essence of Luxury',
         bannerDescription:
           'Fragrances that speak in emotion, not words. Each fragrance is a journey — crafted with rare ingredients and timeless artistry — created to awaken your senses and tell your story without saying a single word.',
+        bannerMobileDescription:
+          'Exquisite fragrances to complement your style and every occasion.',
       },
       shoes: {
         navLabel: 'Shoes',
@@ -134,6 +139,8 @@ const en = {
         bannerTitle: 'Find Your Next Favorite Pair',
         bannerDescription:
           'Step into styles made for every step. Timeless with every moment, and new favorites designed to move with you.',
+        bannerMobileDescription:
+          'Timeless essentials and modern silhouettes designed to move with you',
       },
     },
   },
@@ -617,25 +624,36 @@ const en = {
 
       submitButton: 'Submit return request',
     },
-    myPromocodes: 'My Promocodes',
-    myPurchases: 'My Purchases',
-    myBonuses: 'My Bonuses',
+    myPromocodes: 'My promocodes',
+    myPurchases: 'My purchases',
+    myBonuses: 'My bonuses',
     personalData: 'Personal Data',
-    changePassword: 'Change Password',
+    changePassword: 'Change password',
     orderFormList: 'OrderFormList',
     personalDataTitle: 'Personal Data',
     firstName: 'First name',
+    firstNamePlaceholder: 'John',
     lastName: 'Last name',
+    lastNamePlaceholder: 'Smith',
+    middleName: 'Middle name',
+    middleNamePlaceholder: 'Sam',
     phoneNumber: 'Phone Number',
+    phoneNumberPlaceholder: '743043455',
     birthday: 'Birthday',
+    birthdayPlaceholder: '23.06.1999',
     gender: 'Gender',
+    genderPlaceholder: 'Man',
     city: 'City',
     sizes: 'Sizes',
     clothing: 'Clothing',
+    clothingPlaceholder: 'M',
     shoeSize: 'Shoe size (EU)',
+    shoeSizePlaceholder: '43',
     accountDetails: 'Account Details',
     email: 'Email',
+    emailPlaceholder: 'Johnsmith@gmail.com',
     password: 'Password',
+    passwordPlaceholder: '**********',
     saveChanges: 'Save changes',
     deleteAccountTitle: 'Delete account',
     deleteAccountWarning:
@@ -908,6 +926,44 @@ const en = {
     delete: 'Delete',
     hide: 'Hide',
     selectAll: 'Select all',
+  },
+  leaveReview: {
+    title: 'Your review',
+    close: 'Close',
+    label: 'Your rating',
+    productCode: 'Product code',
+
+    commentTitle: 'Review comment',
+    quickReviewTitle: 'Choose quick review',
+    quickReviews: [
+      'Great quality for the price!',
+      'Love it! Exactly as described.',
+      '10/10, would buy again.',
+      'Looks even better in person.',
+      'No complaints at all.',
+      'Runs a bit small, so size up.',
+      'Fast shipping and well packaged. Recommend!',
+      'Fits true to size and super comfortable.',
+    ],
+    orWriteComment: 'Or write a comment',
+    commentPlaceholder: 'Write a comment',
+    maxCharacters: 'Max {current} / {total} characters',
+
+    addPhotoTitle: 'Add photo',
+    addPhotoDescription:
+      'Drag and drop files here or click the button. You can add up to 5 files in .jpg, .jpeg, .png format with a file size of up to 5MB',
+    addPhotoButton: 'Add photo',
+    addedPhoto: 'Added photo',
+
+    addVideoTitle: 'Add video',
+    addVideoDescription:
+      'Drag and drop files here or click the button. You can add up to 5 files in .mp4, .avi format with a file size of up to 5MB',
+    addVideoButton: 'Add video',
+    addedVideo: 'Added video',
+
+    submitReviewButton: 'Send comment',
+    sendingReview: 'Sending review...',
+    reviewSentSuccessfully: 'Your review sent successfully!',
   },
 };
 

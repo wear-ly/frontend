@@ -8,19 +8,19 @@ root = true
 charset = utf-8
 end_of_line = lf
 indent_style = space
-indent_size = 4
+indent_size = 2
 trim_trailing_whitespace = true
 insert_final_newline = true
 
 # Specific settings for JavaScript / TypeScript / TSX / JSX
 [*.{js,ts,jsx,tsx}]
 indent_style = space
-indent_size = 4
+indent_size = 2
 
 # SCSS / CSS files
 [*.{css,scss,sass}]
 indent_style = space
-indent_size = 4
+indent_size = 2
 
 # JSON / Markdown
 [*.{json,md}]

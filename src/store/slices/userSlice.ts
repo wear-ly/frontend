@@ -1,9 +1,9 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { User } from '@/store/types';
+import type { Profile } from '@/store/types';
 import { authEndpoints } from '../endpoints/authEndpoints';
 
 interface AuthState {
-  user: User | null;
+  user: Profile | null;
   token: string | null;
   authEmail: string | null;
   status: 'idle' | 'loading' | 'authenticated' | 'signed_out';
@@ -20,7 +20,7 @@ export const userSlice = createSlice({
   name: 'user',
   initialState,
   reducers: {
-    setUser(state, action: PayloadAction<User>) {
+    setUser(state, action: PayloadAction<Profile>) {
       state.user = action.payload;
       state.status = 'authenticated';
     },
@@ -50,10 +50,9 @@ export const userSlice = createSlice({
       })
       .addMatcher(
         authEndpoints.endpoints.getCurrentUser.matchFulfilled,
-        (state, action: PayloadAction<User>) => {
+        (state, action: PayloadAction<Profile>) => {
           state.user = action.payload;
-          const profile = action.payload as User & { user?: { email?: string } };
-          const email = profile.email || profile.user?.email;
+          const email = action.payload.user?.email;
           if (email) state.authEmail = email;
           state.status = 'authenticated';
         },

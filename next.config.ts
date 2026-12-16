@@ -1,8 +1,6 @@
 import type { NextConfig } from 'next';
 
-const apiOrigin = new URL(
-  process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8080',
-).origin;
+const apiOrigin = new URL(process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8080').origin;
 
 const nextConfig: NextConfig = {
   images: {
@@ -26,6 +24,7 @@ const nextConfig: NextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
+              "media-src 'self' blob:",
               "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://apis.google.com https://www.gstatic.com",
               "style-src 'self' 'unsafe-inline' https://accounts.google.com https://www.gstatic.com",
               "img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com https://wearlyshop.onrender.com https://res.cloudinary.com https://*.cloudinary.com",
