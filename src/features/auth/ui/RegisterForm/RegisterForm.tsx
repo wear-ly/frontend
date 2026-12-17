@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 
 import AuthInput from '../AuthInput/AuthInput';
@@ -13,8 +12,8 @@ import { savePendingAuth } from '@/features/auth/lib/pendingAuth';
 import { useTranslation } from '@/i18n/useTranslation';
 import { useRegisterUserMutation } from '@/store/endpoints/authEndpoints';
 
-import facebookLogo from '../../../../../public/icons/FacebookLogo.svg';
-import appleLogo from '../../../../../public/icons/AppleLogo.svg';
+import facebookLogo from '@/../public/icons/FacebookLogo.svg';
+import appleLogo from '@/../public/icons/AppleLogo.svg';
 import { registerForm } from '@/features/auth/ui/authClasses';
 
 type RegisterFormProps = {
@@ -37,7 +36,6 @@ export default function RegisterForm({ onLogin, onRegistered, onSuccess }: Regis
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [errorMessages, setErrorMessages] = useState<string[]>([]);
   const [registerUser, { isSuccess, isLoading }] = useRegisterUserMutation();
-  const router = useRouter();
 
   useEffect(() => {
     if (!isSuccess) return;
@@ -121,7 +119,6 @@ export default function RegisterForm({ onLogin, onRegistered, onSuccess }: Regis
 
   const handleGoogleSuccess = () => {
     onSuccess?.();
-    router.push('/profile');
   };
 
   const handleGoogleTermsRequired = () => {
