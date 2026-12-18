@@ -10,6 +10,7 @@ import {
   saveGoogleOAuthResult,
 } from '@/features/auth/lib/googleOAuth';
 import { useGoogleAuth } from '@/features/auth/hooks/useGoogleAuth';
+import { consumePostLoginRedirect } from '@/features/auth/lib/postLoginRedirect';
 import { useTranslation } from '@/i18n/useTranslation';
 
 export default function GoogleCallbackPage() {
@@ -29,8 +30,6 @@ export default function GoogleCallbackPage() {
 
     const run = async () => {
       const pending = readGoogleOAuthPending();
-      const returnTo =
-        pending?.returnTo && pending.returnTo.startsWith('/') ? pending.returnTo : '/';
       const acceptTerms = pending?.acceptTerms ?? true;
 
       const hash = window.location.hash.startsWith('#')
@@ -56,7 +55,7 @@ export default function GoogleCallbackPage() {
         setStatus(t.common.loading);
         await signInWithGoogle(idToken, acceptTerms);
         saveGoogleOAuthResult({ ok: true });
-        finish(returnTo);
+        finish(consumePostLoginRedirect() ?? '/profile');
       } catch (err) {
         saveGoogleOAuthResult({
           ok: false,

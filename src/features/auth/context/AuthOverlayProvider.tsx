@@ -10,9 +10,15 @@ import {
   AuthOverlayContext,
   type OpenAuthOptions,
 } from '@/features/auth/context/AuthOverlayContext';
+import { useAuth } from '@/features/auth/hooks/useAuth';
 import { AUTH_OVERLAY_CLOSE_EVENT } from '@/features/auth/lib/authOverlayEvents';
 import { isAuthView, type AuthView } from '@/features/auth/lib/authViews';
 import { consumeGoogleOAuthResult } from '@/features/auth/lib/googleOAuth';
+import {
+  clearPostLoginRedirect,
+  consumePostLoginRedirect,
+  peekPostLoginRedirect,
+} from '@/features/auth/lib/postLoginRedirect';
 import { useTranslation } from '@/i18n/useTranslation';
 
 const AuthOverlayPortal = dynamic(() => import('@/features/auth/ui/AuthOverlayPortal'), {
@@ -45,7 +51,18 @@ export default function AuthOverlayProvider({ children }: { children: React.Reac
 
   const open = isOpen && openPathname === pathname;
 
-  const closeAuth = useCallback(() => setIsOpen(false), []);
+  const { isAuthenticated } = useAuth();
+
+  const closeAuth = useCallback(() => {
+    setIsOpen(false);
+    clearPostLoginRedirect();
+  }, []);
+
+  const completeAuthFlow = useCallback(() => {
+    const redirect = consumePostLoginRedirect();
+    setIsOpen(false);
+    router.push(redirect ?? '/profile');
+  }, [router]);
 
   const openAuth = useCallback(
     (nextView: AuthView = 'login', options?: OpenAuthOptions) => {
@@ -79,6 +96,20 @@ export default function AuthOverlayProvider({ children }: { children: React.Reac
     window.addEventListener(AUTH_OVERLAY_CLOSE_EVENT, onLogoHome);
     return () => window.removeEventListener(AUTH_OVERLAY_CLOSE_EVENT, onLogoHome);
   }, [closeAuth]);
+
+  useEffect(() => {
+    if (!isAuthenticated) return undefined;
+    const redirect = peekPostLoginRedirect();
+    if (!redirect) return undefined;
+
+    const id = setTimeout(() => {
+      consumePostLoginRedirect();
+      setIsOpen(false);
+      router.push(redirect);
+    }, 0);
+
+    return () => clearTimeout(id);
+  }, [isAuthenticated, router]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -157,6 +188,7 @@ export default function AuthOverlayProvider({ children }: { children: React.Reac
             onLoginEmailChange={setLoginEmail}
             onLoginHintChange={setLoginHint}
             onClose={closeAuth}
+            onComplete={completeAuthFlow}
           />,
           document.body,
         )}

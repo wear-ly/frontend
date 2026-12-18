@@ -3,6 +3,7 @@
 import { useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { clearPostLoginRedirect } from '@/features/auth/lib/postLoginRedirect';
 import { clearStoredUserEmail } from '@/features/auth/lib/userInitials';
 import { api } from '@/store/api';
 import {
@@ -24,6 +25,7 @@ export function useAuth() {
     localStorage.removeItem('accessToken');
     localStorage.removeItem('refreshToken');
     clearStoredUserEmail();
+    clearPostLoginRedirect();
     dispatch(logout());
     dispatch(api.util.resetApiState());
   }, [dispatch]);

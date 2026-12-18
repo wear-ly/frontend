@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { buildGoogleAuthUrl, saveGoogleOAuthPending } from '@/features/auth/lib/googleOAuth';
 import { useTranslation } from '@/i18n/useTranslation';
 
-import googleLogo from '../../../../../public/icons/GoogleLogo.svg';
+import googleLogo from '@/../public/icons/GoogleLogo.svg';
 
 type GoogleAuthButtonProps = {
   acceptTerms: boolean;

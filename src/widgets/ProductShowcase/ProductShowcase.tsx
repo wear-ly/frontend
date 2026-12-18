@@ -2,9 +2,13 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import StarRating from '@/widgets/StarRating/StarRating';
 import { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
+import { useAuthOverlay } from '@/features/auth/context/AuthOverlayContext';
+import { useAuth } from '@/features/auth/hooks/useAuth';
+import { savePostLoginRedirect } from '@/features/auth/lib/postLoginRedirect';
 import { useCartDrawer } from '@/features/cart/context/CartDrawerContext';
 import { useTranslation } from '@/i18n/useTranslation';
 import { addToCart } from '@/store/slices/cartSlice';
@@ -80,7 +84,56 @@ export default function ProductShowcase({
 }: ProductShowcaseProps) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const router = useRouter();
   const { openCart } = useCartDrawer();
+  const { openAuth } = useAuthOverlay();
+  const { isAuthenticated } = useAuth();
+
+  const addCurrentProductToCart = () => {
+    const numericProductId = Number(productId);
+    if (!Number.isFinite(numericProductId)) return false;
+
+    const sizeLabel = sizes.find((item) => item.id === selectedSizeId)?.name ?? '';
+    const colorLabel = colors.find((item) => item.id === selectedColorId)?.name ?? '';
+
+    dispatch(
+      addToCart({
+        productId: numericProductId,
+        variantId: variantId ?? 0,
+        quantity: 1,
+        brand,
+        title,
+        price: price.current,
+        currency: price.currency,
+        imageSrc: images.main.front.src,
+        imageAlt: images.main.front.alt,
+        sku: code,
+        color: colorLabel,
+        size: sizeLabel,
+      }),
+    );
+    return true;
+  };
+
+  const handleBuyNow = () => {
+    if (!addCurrentProductToCart()) return;
+
+    if (isAuthenticated) {
+      router.push('/checkout');
+      return;
+    }
+
+    savePostLoginRedirect('/checkout');
+    openAuth('login', {
+      hintMessage: t.auth.hints.signInToContinue,
+      hintType: 'error',
+    });
+  };
+
+  const handleAddToCart = () => {
+    if (!addCurrentProductToCart()) return;
+    openCart();
+  };
 
   const infoTabs = useMemo(
     () => [
@@ -404,37 +457,14 @@ export default function ProductShowcase({
             <button
               type="button"
               className="inline-flex h-12 w-full items-center justify-center rounded-[10px] border border-black bg-black px-6 font-sans text-[16px] font-medium text-white-fa transition-opacity duration-200 hover:opacity-90 sm:w-auto sm:min-w-35"
+              onClick={handleBuyNow}
             >
               {t.product.buyNow}
             </button>
             <button
               type="button"
               className="inline-flex h-12 w-full items-center justify-center rounded-[10px] border border-black px-6 font-sans text-[16px] font-normal text-black transition-colors duration-200 hover:bg-black hover:text-white-fa sm:w-auto sm:min-w-35"
-              onClick={() => {
-                const numericProductId = Number(productId);
-                if (!Number.isFinite(numericProductId)) return;
-
-                const sizeLabel = sizes.find((item) => item.id === selectedSizeId)?.name ?? '';
-                const colorLabel = colors.find((item) => item.id === selectedColorId)?.name ?? '';
-
-                dispatch(
-                  addToCart({
-                    productId: numericProductId,
-                    variantId: variantId ?? 0,
-                    quantity: 1,
-                    brand,
-                    title,
-                    price: price.current,
-                    currency: price.currency,
-                    imageSrc: images.main.front.src,
-                    imageAlt: images.main.front.alt,
-                    sku: code,
-                    color: colorLabel,
-                    size: sizeLabel,
-                  }),
-                );
-                openCart();
-              }}
+              onClick={handleAddToCart}
             >
               {t.product.addToCart}
             </button>

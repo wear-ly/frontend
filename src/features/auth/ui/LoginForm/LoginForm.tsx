@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { useDispatch } from 'react-redux';
 
 import AuthInput from '@/features/auth/ui/AuthInput/AuthInput';
@@ -16,8 +15,8 @@ import { useLazyGetCurrentUserQuery, useLoginMutation } from '@/store/endpoints/
 import { setAuthEmail, setToken } from '@/store/slices/userSlice';
 import { useSyncGuestFavorites } from '@/features/wishlist/hooks/useSyncGuestFavorites';
 
-import facebookLogo from '../../../../../public/icons/FacebookLogo.svg';
-import appleLogo from '../../../../../public/icons/AppleLogo.svg';
+import facebookLogo from '@/../public/icons/FacebookLogo.svg';
+import appleLogo from '@/../public/icons/AppleLogo.svg';
 import { loginForm } from '@/features/auth/ui/authClasses';
 
 type LoginFormProps = {
@@ -47,7 +46,6 @@ export default function LoginForm({
   const [fetchCurrentUser] = useLazyGetCurrentUserQuery();
   const syncGuestFavorites = useSyncGuestFavorites();
   const dispatch = useDispatch();
-  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -74,7 +72,6 @@ export default function LoginForm({
       await fetchCurrentUser();
       await syncGuestFavorites();
       onSuccess?.();
-      router.push('/profile');
     } catch (error: unknown) {
       const detail = extractApiError(error) ?? '';
 
@@ -88,7 +85,6 @@ export default function LoginForm({
 
   const handleGoogleSuccess = () => {
     onSuccess?.();
-    router.push('/profile');
   };
 
   return (

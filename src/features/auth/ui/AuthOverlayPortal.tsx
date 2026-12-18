@@ -19,6 +19,7 @@ type AuthOverlayPortalProps = {
   onLoginEmailChange: (email: string) => void;
   onLoginHintChange: (hint: LoginHint) => void;
   onClose: () => void;
+  onComplete: () => void;
 };
 
 export default function AuthOverlayPortal({
@@ -31,6 +32,7 @@ export default function AuthOverlayPortal({
   onLoginEmailChange,
   onLoginHintChange,
   onClose,
+  onComplete,
 }: AuthOverlayPortalProps) {
   return (
     <div id="auth-overlay">
@@ -44,8 +46,8 @@ export default function AuthOverlayPortal({
           onVerifyEmailChange={onVerifyEmailChange}
           onLoginEmailChange={onLoginEmailChange}
           onLoginHintChange={onLoginHintChange}
-          onLoginSuccess={onClose}
-          onWelcomeComplete={onClose}
+          onLoginSuccess={onComplete}
+          onWelcomeComplete={onComplete}
         />
       </AuthShell>
     </div>
