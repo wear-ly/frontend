@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import Image from 'next/image';
+
+import type { UploadedFile } from '@/features/reviews/model/types';
 
 type FileUploadProps = {
   mediaType: 'image' | 'video';
   accept: string;
   allowedTypes: string[];
-  files: File[];
-  onFilesChange: (files: File[]) => void;
+  files: UploadedFile[];
+  onFilesChange: (files: UploadedFile[]) => void;
   maxFiles: number;
   maxFileSize: number;
   title: string;
@@ -27,19 +30,7 @@ export default function FileUpload({
 }: FileUploadProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const [fileUrls, setFileUrls] = useState<string[]>([]);
   const [isDragging, setIsDragging] = useState(false);
-
-  useEffect(() => {
-    const urls = files.map((file) => URL.createObjectURL(file));
-
-    // TODO: derive fileUrls with useMemo instead of syncing via effect
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setFileUrls(urls);
-    return () => {
-      urls.forEach((url) => URL.revokeObjectURL(url));
-    };
-  }, [files]);
 
   const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
@@ -51,35 +42,37 @@ export default function FileUpload({
     setIsDragging(false);
   };
 
-  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    setIsDragging(false);
-
-    const droppedFiles = Array.from(event.dataTransfer.files);
-
-    const validFiles = droppedFiles.filter(
+  const addFiles = (incoming: File[]) => {
+    const validFiles = incoming.filter(
       (file) => allowedTypes.includes(file.type) && file.size <= maxFileSize,
     );
 
-    const availableSlots = maxFiles - files.length;
+    const availableSlots = Math.max(0, maxFiles - files.length);
     const filesToAdd = validFiles.slice(0, availableSlots);
 
-    onFilesChange([...files, ...filesToAdd]);
+    const uploadedFiles = filesToAdd.map((file) => ({
+      id: crypto.randomUUID(),
+      file,
+      url: URL.createObjectURL(file),
+    }));
+
+    onFilesChange([...files, ...uploadedFiles]);
+  };
+
+  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    setIsDragging(false);
+    addFiles(Array.from(event.dataTransfer.files));
   };
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFiles = Array.from(event.target.files ?? []);
-
     event.target.value = '';
+    addFiles(selectedFiles);
+  };
 
-    const validFiles = selectedFiles.filter(
-      (file) => allowedTypes.includes(file.type) && file.size <= maxFileSize,
-    );
-
-    const availableSlots = maxFiles - files.length;
-    const filesToAdd = validFiles.slice(0, availableSlots);
-
-    onFilesChange([...files, ...filesToAdd]);
+  const handleRemoveFile = (fileId: string) => {
+    onFilesChange(files.filter((file) => file.id !== fileId));
   };
 
   return (
@@ -104,35 +97,32 @@ export default function FileUpload({
 
       {files.length > 0 && (
         <div className="flex flex-wrap gap-4 mt-4 -mb-1">
-          {files.map((file, index) => (
+          {files.map((uploadedFile) => (
             <div
-              key={`${file.name}-${index}`}
+              key={uploadedFile.id}
               className="relative w-[102px] h-[102px] border border-gray rounded-sm overflow-hidden"
             >
-              {fileUrls[index] && (
-                <>
-                  {mediaType === 'image' ? (
-                    <img
-                      src={fileUrls[index]}
-                      alt={file.name}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <video src={fileUrls[index]} className="h-full w-full object-cover" />
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onFilesChange(files.filter((_, fileIndex) => fileIndex !== index));
-                    }}
-                    className="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center 
-                        rounded-full bg-dark/50 cursor-pointer backdrop-blur-[4px] hover:bg-dark/70"
-                  >
-                    <img src="/icons/delete.svg" alt="Delete photo" />
-                  </button>
-                </>
+              {mediaType === 'image' ? (
+                <Image
+                  src={uploadedFile.url}
+                  alt={uploadedFile.file.name}
+                  width={102}
+                  height={102}
+                  unoptimized
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <video src={uploadedFile.url} className="h-full w-full object-cover" />
               )}
+
+              <button
+                type="button"
+                onClick={() => handleRemoveFile(uploadedFile.id)}
+                className="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center 
+                    rounded-full bg-dark/50 cursor-pointer backdrop-blur-xs hover:bg-dark/70"
+              >
+                <Image src="/icons/delete.svg" alt="Remove file" width={16} height={16} />
+              </button>
             </div>
           ))}
         </div>
