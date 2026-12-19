@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { useLandingData } from '@/features/landing/lib/useLandingData';
-import { landingSection } from '../landingSectionClasses';
+import { landingSection } from '@/features/landing/ui/sections/landingSectionClasses';
 
 export default function PromoDuoSection() {
   const { promoDuo, labels } = useLandingData();
@@ -26,11 +26,11 @@ export default function PromoDuoSection() {
               quality={80}
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             />
-            <div className="absolute inset-x-0 bottom-0 z-1 flex flex-col items-start gap-3 p-5 md:gap-4 md:p-8">
-              <h3 className="m-0 font-(family-name:--font-unbounded) text-[20px] font-medium text-white md:text-[25px]">
+            <div className="absolute inset-x-0 bottom-0 z-1 flex flex-col items-start gap-3 p-5">
+              <h3 className="m-0 font-(family-name:--font-unbounded) text-[20px] font-medium text-white md:text-[25px] md:tracking-[-0.05em]">
                 {item.label}
               </h3>
-              <span className="inline-flex h-11 items-center justify-center rounded-[10px] border-2 border-[#fafafa] bg-transparent px-5 font-(family-name:--font-unbounded) text-sm font-normal text-[#fafafa] transition-opacity group-hover:opacity-85 md:px-[38px] md:text-base">
+              <span className="inline-flex h-[52px] w-[140px] items-center justify-center rounded-[10px] border-2 border-[#fafafa] bg-transparent font-(family-name:--font-pt-sans-caption) text-sm font-normal text-[#fafafa] transition-opacity group-hover:opacity-85">
                 {labels.shopNow}
               </span>
             </div>

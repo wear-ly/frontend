@@ -8,6 +8,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { catalogRoutes } from '@/features/catalog/config/catalogRoutes';
 import { useTranslation } from '@/i18n/useTranslation';
 import { getHeaderActionClass } from '@/widgets/Header/headerActionClasses';
+import SearchResultsSkeleton from '@/widgets/Search/SearchResultsSkeleton';
 import { useSearchSuggestions } from '@/widgets/Search/useSearchSuggestions';
 
 const CATALOG_CATEGORY_PATH = /^\/catalog\/(women|men|accessories|fragrances|shoes)/;
@@ -40,7 +41,7 @@ export default function Search({ onOpen }: SearchProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const { hits } = useSearchSuggestions(query, isOpen);
+  const { hits, isLoading } = useSearchSuggestions(query, isOpen);
 
   const close = useCallback(() => {
     setIsOpen(false);
@@ -181,7 +182,9 @@ export default function Search({ onOpen }: SearchProps) {
 
                 {showResults ? (
                   <div className="mt-2 max-h-[min(60dvh,22rem)] overflow-y-auto rounded-[10px] border border-black/8 bg-white shadow-[0_12px_32px_rgb(0_0_0/12%)]">
-                    {hits.length > 0 ? (
+                    {isLoading ? (
+                      <SearchResultsSkeleton />
+                    ) : hits.length > 0 ? (
                       <ul className="py-1">
                         {hits.map((hit) => (
                           <li key={hit.id}>

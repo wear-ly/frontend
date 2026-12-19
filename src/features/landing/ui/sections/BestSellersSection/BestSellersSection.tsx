@@ -5,8 +5,9 @@ import Link from 'next/link';
 import { useCatalogListing } from '@/features/catalog/lib/useCatalogListing';
 import { useLandingData } from '@/features/landing/lib/useLandingData';
 import { useTranslation } from '@/i18n/useTranslation';
-import LandingProductCard from '../LandingProductCard/LandingProductCard';
-import { landingSection } from '../landingSectionClasses';
+import LandingProductCard from '@/features/landing/ui/sections/LandingProductCard/LandingProductCard';
+import ProductCardSkeletonGrid from '@/features/landing/ui/sections/LandingProductCard/ProductCardSkeletonGrid';
+import { landingSection } from '@/features/landing/ui/sections/landingSectionClasses';
 
 const BESTSELLERS_LIMIT = 3;
 
@@ -18,8 +19,8 @@ export default function BestSellersSection() {
 
   return (
     <section id="recently-released" className={landingSection.section}>
-      <div className={`${landingSection.sectionContent} flex flex-col gap-8`}>
-        <div className="flex items-baseline justify-between gap-3">
+      <div className={`${landingSection.sectionContent} flex flex-col gap-5`}>
+        <div className="flex items-center justify-between gap-3">
           <h2 className={landingSection.sectionTitle}>{labels.recentlyReleased}</h2>
           <Link href="/catalog" className={landingSection.viewAll}>
             {labels.shopAll}
@@ -27,7 +28,10 @@ export default function BestSellersSection() {
         </div>
 
         {isLoading ? (
-          <p className="py-10 text-center text-dark/60">{t.common.loading}</p>
+          <ProductCardSkeletonGrid
+            count={BESTSELLERS_LIMIT}
+            className={landingSection.productGrid}
+          />
         ) : isError && visibleProducts.length === 0 ? (
           <p className="py-10 text-center text-dark/60">{t.catalog.loadError}</p>
         ) : visibleProducts.length === 0 ? (
