@@ -6,6 +6,7 @@ import { useState } from 'react';
 
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import FormInput from '@/features/profile/ui/ProfileForm/FormInput/FormInput';
+import PersonalDataSkeleton from '@/features/profile/ui/ProfileForm/ProfileFormList/PersonalData/PersonalDataSkeleton';
 import { useTranslation } from '@/i18n/useTranslation';
 import {
   useGetProfileByIdQuery,
@@ -245,7 +246,7 @@ const PersonalData = () => {
   const userId = user?.id;
   const { data: profile, isLoading, isError } = useGetProfileByIdQuery(userId ?? skipToken);
 
-  if (isLoading) return <div>{t.common.loading}</div>;
+  if (isLoading) return <PersonalDataSkeleton />;
   if (isError) return <div>{t.common.error}</div>;
   if (!profile || !userId) return null;
 
