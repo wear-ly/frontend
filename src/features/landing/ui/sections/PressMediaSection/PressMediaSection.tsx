@@ -4,23 +4,23 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { useLandingData } from '@/features/landing/lib/useLandingData';
-import { landingSection } from '../landingSectionClasses';
+import { landingSection } from '@/features/landing/ui/sections/landingSectionClasses';
 
 export default function PressMediaSection() {
   const { press, labels } = useLandingData();
 
   return (
     <section className={landingSection.section}>
-      <div className={`${landingSection.sectionContent} flex flex-col gap-8`}>
+      <div className={`${landingSection.sectionContent} flex flex-col gap-6`}>
         <div className="flex flex-col items-center gap-1 text-center">
-          <p className="m-0 font-(family-name:--font-pt-sans-caption) text-[11px] font-normal tracking-[0.12em] text-black/60 uppercase">
+          <p className="m-0 font-(family-name:--font-pt-sans-caption) text-[11px] font-normal text-[#c9c9c9] uppercase">
             {labels.pressMedia}
           </p>
           <Link
             href="https://www.instagram.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="m-0 font-(family-name:--font-unbounded) text-[20px] font-medium text-dark no-underline transition-opacity hover:opacity-70 md:text-[25px]"
+            className="m-0 font-(family-name:--font-unbounded) text-[20px] font-medium text-dark no-underline transition-opacity hover:opacity-70 md:text-[25px] md:tracking-[-0.05em]"
           >
             {labels.pressHandle}
           </Link>

@@ -31,7 +31,7 @@ export const landingShopByItems = [
 
 export const landingFeaturedFrames = {
   lookEditorial: {
-    src: '/images/Landing/Frame1@2x.png',
+    src: '/images/Landing/look-editorial.webp',
     href: '/catalog/women',
   },
   lookProduct: {
