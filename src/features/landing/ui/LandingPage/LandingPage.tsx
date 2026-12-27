@@ -11,7 +11,7 @@ import WearlySection from '../sections/WearlySection/WearlySection';
 
 export default function LandingPage() {
   return (
-    <div className="pb-10">
+    <div className="pb-10 lg:pb-20">
       <HeroSection />
       <BestSellersSection />
       <ShopBySection />

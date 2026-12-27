@@ -4,8 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { useLandingData } from '@/features/landing/lib/useLandingData';
-import LandingProductCard from '../LandingProductCard/LandingProductCard';
-import { landingSection } from '../landingSectionClasses';
+import LandingProductCard from '@/features/landing/ui/sections/LandingProductCard/LandingProductCard';
+import { landingSection } from '@/features/landing/ui/sections/landingSectionClasses';
 
 export default function FeaturedFramesSection() {
   const { featuredFrames } = useLandingData();
@@ -13,11 +13,11 @@ export default function FeaturedFramesSection() {
 
   return (
     <section className={landingSection.section}>
-      <div className="mx-auto flex w-full max-w-[1270px] flex-col gap-5">
-        <div className="flex flex-col items-center gap-6 md:h-[850px] md:flex-row md:items-center md:gap-[128px]">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-12 md:gap-20 lg:gap-[120px]">
+        <div className={landingSection.splitRow}>
           <Link
             href={lookEditorial.href}
-            className="relative h-auto w-full max-w-[630px] aspect-630/850 shrink-0 overflow-hidden bg-[#f5f5f5] md:h-[850px] md:w-[630px] md:aspect-auto"
+            className={`${landingSection.splitEditorial} bg-[#f5f5f5]`}
           >
             <Image
               src={lookEditorial.image.src}
@@ -30,7 +30,7 @@ export default function FeaturedFramesSection() {
             <p className={`${landingSection.editorialTitle} text-white`}>{lookEditorial.title}</p>
           </Link>
 
-          <div className="w-full max-w-[413px] shrink-0 md:w-[413px]">
+          <div className={landingSection.splitCard}>
             <LandingProductCard
               id={lookProduct.id}
               href={lookProduct.href}
@@ -38,12 +38,13 @@ export default function FeaturedFramesSection() {
               title={lookProduct.title}
               price={lookProduct.price}
               imageClassName="object-contain"
+              layout="featured"
             />
           </div>
         </div>
 
-        <div className="flex flex-col items-center gap-6 md:h-[850px] md:flex-row md:items-center md:justify-between md:gap-[128px]">
-          <div className="w-full max-w-[413px] shrink-0 md:w-[413px]">
+        <div className={`${landingSection.splitRow} md:justify-end`}>
+          <div className={landingSection.splitCard}>
             <LandingProductCard
               id={scentProduct.id}
               href={scentProduct.href}
@@ -51,12 +52,13 @@ export default function FeaturedFramesSection() {
               title={scentProduct.title}
               price={scentProduct.price}
               imageClassName="object-contain"
+              layout="featured"
             />
           </div>
 
           <Link
             href={scentEditorial.href}
-            className="relative h-auto w-full max-w-[630px] aspect-630/850 shrink-0 overflow-hidden bg-[#1f4d3a] md:ml-auto md:h-[850px] md:w-[630px] md:aspect-auto"
+            className={`${landingSection.splitEditorial} bg-[#1f4d3a]`}
           >
             <Image
               src={scentEditorial.image.src}

@@ -21,9 +21,11 @@ import CatalogBanner from '@/features/catalog/ui/CatalogBanner/CatalogBanner';
 import CatalogBreadcrumbs from '@/features/catalog/ui/CatalogBreadcrumbs/CatalogBreadcrumbs';
 import CatalogFilterPanel from '@/features/catalog/ui/CatalogFilter/CatalogFilterPanel';
 import CatalogLoadMore from '@/features/catalog/ui/CatalogLoadMore/CatalogLoadMore';
+import CatalogLoadMoreSkeleton from '@/features/catalog/ui/CatalogLoadMore/CatalogLoadMoreSkeleton';
 import CatalogProductGrid from '@/features/catalog/ui/CatalogProductGrid/CatalogProductGrid';
 import CatalogToolbar from '@/features/catalog/ui/CatalogToolbar/CatalogToolbar';
-import { catalogPage } from '@/features/catalog/ui/catalogClasses';
+import { catalogGrid, catalogPage } from '@/features/catalog/ui/catalogClasses';
+import ProductCardSkeletonGrid from '@/features/landing/ui/sections/LandingProductCard/ProductCardSkeletonGrid';
 import { useTranslation } from '@/i18n/useTranslation';
 
 type CatalogPageProps = {
@@ -161,10 +163,18 @@ export default function CatalogPage({ category }: CatalogPageProps) {
           stylesCount={products.length}
           onFilterClick={() => setIsFilterOpen(true)}
           activeFilterCount={activeFilterCount}
+          isLoading={isLoading}
         />
 
         {isLoading ? (
-          <p className="py-16 text-center text-dark/60">{t.common.loading}</p>
+          <>
+            <ProductCardSkeletonGrid
+              count={CATALOG_PAGE_SIZE}
+              className={catalogGrid.root}
+              layout="catalog"
+            />
+            <CatalogLoadMoreSkeleton />
+          </>
         ) : isError && products.length === 0 ? (
           <p className="py-16 text-center text-dark/60">{t.catalog.loadError}</p>
         ) : products.length === 0 ? (

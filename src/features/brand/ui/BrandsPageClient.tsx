@@ -2,6 +2,7 @@
 
 import { useMemo } from 'react';
 
+import BrandsPageSkeleton from '@/features/brand/ui/BrandsPageSkeleton';
 import { useTranslation } from '@/i18n/useTranslation';
 import { useGetBrandsQuery } from '@/store/endpoints/brandsEndpoints';
 
@@ -42,7 +43,16 @@ export default function BrandsPageClient() {
   );
 
   if (isLoading) {
-    return <p className="text-sm text-dark/70">{t.common.loading}</p>;
+    return (
+      <div className="space-y-12">
+        <div className="mb-10 text-center">
+          <h1 className="text-[clamp(2.5rem,4vw,4rem)] font-semibold tracking-tight text-dark">
+            {t.nav.brands}
+          </h1>
+        </div>
+        <BrandsPageSkeleton />
+      </div>
+    );
   }
 
   if (isError) {

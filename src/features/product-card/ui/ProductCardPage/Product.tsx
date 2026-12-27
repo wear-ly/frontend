@@ -6,6 +6,8 @@ import ProductReviews from '@/widgets/ProductReviews/ProductReviews';
 import { formatMessage, useTranslation } from '@/i18n/useTranslation';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 import { isCatalogListingSlug } from '@/features/catalog/model/catalogCategory';
+import ProductCardSkeletonGrid from '@/features/landing/ui/sections/LandingProductCard/ProductCardSkeletonGrid';
+import ProductPageSkeleton from '@/features/product-card/ui/ProductCardPage/ProductPageSkeleton';
 import ClothingProductCard from '@/features/catalog/ui/CatalogProductCard/CatalogProductCard';
 import { buildProductHref } from '@/features/catalog/lib/buildProductHref';
 import { mapApiProductToCatalogCard } from '@/features/catalog/lib/mapApiProductToCatalogCard';
@@ -89,6 +91,9 @@ const buildShowcaseImages = (params: {
   };
 };
 
+const RELATED_PRODUCTS_LIMIT = 3;
+const RELATED_PRODUCTS_GRID = 'grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3';
+
 export default function Product() {
   const { t, locale } = useTranslation();
   const params = useParams();
@@ -108,7 +113,7 @@ export default function Product() {
     skip: !slugOrId,
     refetchOnMountOrArgChange: true,
   });
-  const { data: similarRaw } = useGetSimilarProductsQuery(
+  const { data: similarRaw, isLoading: isSimilarLoading } = useGetSimilarProductsQuery(
     {
       productId: Number(product?.id),
       subcategoryId: Number(product?.subcategory),
@@ -274,7 +279,7 @@ export default function Product() {
       return score(Number(left.id)) - score(Number(right.id));
     });
 
-    return ranked.slice(0, 3).map((item) => {
+    return ranked.slice(0, RELATED_PRODUCTS_LIMIT).map((item) => {
       const card = mapApiProductToCatalogCard({
         product: item,
         category: cardCategory,
@@ -369,17 +374,17 @@ export default function Product() {
   }, [shouldRedirectToNotFound, slugOrId]);
 
   if (isPending) {
-    return <div>{t.common.loading}</div>;
+    return <ProductPageSkeleton />;
   }
 
   // Поки йде редирект — нічого не рендеримо, щоб уникнути "миготіння" UI.
   if (shouldRedirectToNotFound) {
-    return <div>{t.common.loading}</div>;
+    return <ProductPageSkeleton />;
   }
 
   if (isProductError) {
     if (productRetryCount < 2) {
-      return <div>{t.common.loading}</div>;
+      return <ProductPageSkeleton />;
     }
 
     return (
@@ -406,7 +411,7 @@ export default function Product() {
   // Якщо продукт існує, але мета-дані (варіанти/зображення) ще підтягуються — показуємо loading,
   // а не порожній екран.
   if (!product || isMetaPending || !showcaseImages) {
-    return <div>{t.common.loading}</div>;
+    return <ProductPageSkeleton />;
   }
 
   return (
@@ -445,17 +450,25 @@ export default function Product() {
         productCode={selectedVariant?.sku || String(product.id)}
       />
 
-      {relatedProducts.length > 0 ? (
+      {isSimilarLoading || relatedProducts.length > 0 ? (
         <div className="mb-16">
           <h2 className="mb-6 text-[24px] font-normal md:mb-8 md:text-[36px]">
             {t.product.youMayAlsoLike}
           </h2>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
-            {relatedProducts.map((item) => (
-              <ClothingProductCard key={item.id} product={item} />
-            ))}
-          </div>
+          {isSimilarLoading ? (
+            <ProductCardSkeletonGrid
+              count={RELATED_PRODUCTS_LIMIT}
+              className={RELATED_PRODUCTS_GRID}
+              layout="catalog"
+            />
+          ) : (
+            <div className={RELATED_PRODUCTS_GRID}>
+              {relatedProducts.map((item) => (
+                <ClothingProductCard key={item.id} product={item} />
+              ))}
+            </div>
+          )}
         </div>
       ) : null}
     </div>

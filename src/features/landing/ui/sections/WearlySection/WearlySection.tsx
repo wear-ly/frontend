@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRef } from 'react';
 
 import { useLandingData } from '@/features/landing/lib/useLandingData';
-import { landingSection } from '../landingSectionClasses';
+import { landingSection } from '@/features/landing/ui/sections/landingSectionClasses';
 
 export default function WearlySection() {
   const { wearly, labels } = useLandingData();
@@ -15,7 +15,7 @@ export default function WearlySection() {
     const el = scrollerRef.current;
     if (!el) return;
     const card = el.querySelector<HTMLElement>('[data-wearly-card]');
-    const gap = 32;
+    const gap = 20;
     const amount = (card?.offsetWidth ?? el.clientWidth * 0.35) + gap;
     el.scrollBy({ left: direction * amount, behavior: 'smooth' });
   };
@@ -25,7 +25,7 @@ export default function WearlySection() {
       <div className={`${landingSection.sectionContent} flex flex-col gap-8`}>
         <div className="flex items-center justify-between gap-4">
           <h2 className={landingSection.sectionTitle}>{labels.wearly}</h2>
-          <div className="flex items-center gap-2">
+          <div className="-mr-1.5 flex items-center">
             <button
               type="button"
               className={landingSection.carouselBtn}
@@ -38,7 +38,7 @@ export default function WearlySection() {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={1.5}
-                className="size-4"
+                className="size-6"
                 aria-hidden
               >
                 <path
@@ -60,7 +60,7 @@ export default function WearlySection() {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={1.5}
-                className="size-4"
+                className="size-6"
                 aria-hidden
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
@@ -71,14 +71,14 @@ export default function WearlySection() {
 
         <div
           ref={scrollerRef}
-          className="flex gap-4 overflow-x-auto scroll-smooth pb-1 [-ms-overflow-style:none] [scrollbar-width:none] md:gap-8 [&::-webkit-scrollbar]:hidden"
+          className="flex gap-4 overflow-x-auto scroll-smooth pb-1 [-ms-overflow-style:none] [scrollbar-width:none] md:gap-5 [&::-webkit-scrollbar]:hidden"
         >
           {wearly.map((item) => (
             <Link
               key={item.id}
               href={item.href}
               data-wearly-card
-              className="group relative aspect-413/603 w-[min(78%,320px)] shrink-0 overflow-hidden bg-[#f5f5f5] md:w-[min(100%,413px)]"
+              className="group relative aspect-413/603 w-[min(78%,320px)] shrink-0 overflow-hidden bg-[#f5f5f5] md:w-[calc((100%-40px)/3)]"
             >
               <Image
                 src={item.image.src}

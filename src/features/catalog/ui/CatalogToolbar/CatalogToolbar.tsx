@@ -3,17 +3,20 @@
 import CatalogFilter from '@/features/catalog/ui/CatalogFilter/CatalogFilter';
 import { formatMessage, useTranslation } from '@/i18n/useTranslation';
 import { catalogToolbar } from '@/features/catalog/ui/catalogClasses';
+import SkeletonLine from '@/widgets/Skeleton/SkeletonLine';
 
 type CatalogToolbarProps = {
   stylesCount: number;
   onFilterClick: () => void;
   activeFilterCount?: number;
+  isLoading?: boolean;
 };
 
 export default function CatalogToolbar({
   stylesCount,
   onFilterClick,
   activeFilterCount = 0,
+  isLoading = false,
 }: CatalogToolbarProps) {
   const { t } = useTranslation();
 
@@ -42,7 +45,11 @@ export default function CatalogToolbar({
       </div>
 
       <span className={catalogToolbar.stylesCount}>
-        {formatMessage(t.catalog.stylesFound, { count: stylesCount })}
+        {isLoading ? (
+          <SkeletonLine className="w-32" />
+        ) : (
+          formatMessage(t.catalog.stylesFound, { count: stylesCount })
+        )}
       </span>
     </div>
   );

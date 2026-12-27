@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRef } from 'react';
 
 import { useLandingData } from '@/features/landing/lib/useLandingData';
-import { landingSection } from '../landingSectionClasses';
+import { landingSection } from '@/features/landing/ui/sections/landingSectionClasses';
 
 export default function ShopBySection() {
   const { shopBy, labels } = useLandingData();
@@ -25,7 +25,7 @@ export default function ShopBySection() {
       <div className={`${landingSection.sectionContent} flex flex-col gap-8`}>
         <div className="flex items-center justify-between gap-4">
           <h2 className={landingSection.sectionTitle}>{labels.shopByCategory}</h2>
-          <div className="flex items-center gap-2">
+          <div className="-mr-1.5 flex items-center">
             <button
               type="button"
               className={landingSection.carouselBtn}
@@ -38,7 +38,7 @@ export default function ShopBySection() {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={1.5}
-                className="size-4"
+                className="size-6"
                 aria-hidden
               >
                 <path
@@ -60,7 +60,7 @@ export default function ShopBySection() {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={1.5}
-                className="size-4"
+                className="size-6"
                 aria-hidden
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
