@@ -627,6 +627,8 @@ const en = {
     myPromocodes: 'My promocodes',
     myPurchases: 'My purchases',
     myBonuses: 'My bonuses',
+    myCards: 'My cards',
+    myCardsPlaceholder: 'Your saved payment cards will appear here soon.',
     personalData: 'Personal Data',
     changePassword: 'Change password',
     orderFormList: 'OrderFormList',

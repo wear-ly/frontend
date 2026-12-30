@@ -633,6 +633,8 @@ const uk: Dictionary = {
     myPromocodes: 'Мої промокоди',
     myPurchases: 'Мої покупки',
     myBonuses: 'Мої бонуси',
+    myCards: 'Мої картки',
+    myCardsPlaceholder: 'Тут незабаром з’являться збережені платіжні картки.',
     personalData: 'Особисті дані',
     changePassword: 'Змінити пароль',
     orderFormList: 'Список замовлень',

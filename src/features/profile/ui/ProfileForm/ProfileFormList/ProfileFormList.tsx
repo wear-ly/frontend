@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react';
 
 import ChangePassword from '@/features/profile/ui/ProfileForm/ProfileFormList/ChangePassword/ChangePassword';
 import MyBonuses from '@/features/profile/ui/ProfileForm/ProfileFormList/MyBonuses/MyBonuses';
+import MyCards from '@/features/profile/ui/ProfileForm/ProfileFormList/MyCards/MyCards';
 import MyPromocodes from '@/features/profile/ui/ProfileForm/ProfileFormList/MyPromocodes/MyPromocodes';
 import MyPurchases from '@/features/profile/ui/ProfileForm/ProfileFormList/MyPurchases/MyPurchases';
 import PersonalData from '@/features/profile/ui/ProfileForm/ProfileFormList/PersonalData/PersonalData';
@@ -18,6 +19,7 @@ const PROFILE_SECTIONS = [
   'return',
   'personal-data',
   'change-password',
+  'my-cards',
 ] as const;
 
 type ProfileSection = (typeof PROFILE_SECTIONS)[number];
@@ -29,6 +31,7 @@ const SECTION_CONTENT: Record<ProfileSection, ReactNode> = {
   return: <Return />,
   'personal-data': <PersonalData />,
   'change-password': <ChangePassword />,
+  'my-cards': <MyCards />,
 };
 
 const ProfileFormList = () => {
@@ -42,6 +45,7 @@ const ProfileFormList = () => {
     return: t.profile.return,
     'personal-data': t.profile.personalData,
     'change-password': t.profile.changePassword,
+    'my-cards': t.profile.myCards,
   };
 
   const items = PROFILE_SECTIONS.map((id) => ({
