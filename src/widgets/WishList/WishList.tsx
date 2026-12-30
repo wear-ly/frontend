@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 
 import { useSessionEmail } from '@/features/auth/hooks/useSessionEmail';
+import { getProfileHref } from '@/features/profile/lib/profileNavigation';
 import { useWishlistAuth } from '@/features/wishlist/context/WishlistAuthProvider';
 import { useWishlist } from '@/features/wishlist/hooks/useWishlist';
 import { useTranslation } from '@/i18n/useTranslation';
@@ -12,10 +13,11 @@ import { getHeaderActionClass, isActivePath } from '@/widgets/Header/headerActio
 export default function WishList() {
   const { t } = useTranslation();
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const { hasSession } = useSessionEmail();
   const { requireAuth } = useWishlistAuth();
   const { items } = useWishlist();
-  const isActive = isActivePath(pathname, '/profile');
+  const isActive = isActivePath(pathname, '/profile') && searchParams.get('tab') === 'favorites';
   const count = items.length;
   const countLabel = count > 9 ? '9+' : String(count);
 
@@ -63,7 +65,7 @@ export default function WishList() {
 
   return (
     <Link
-      href="/profile"
+      href={getProfileHref('favorites')}
       className={getHeaderActionClass(isActive)}
       aria-current={isActive ? 'page' : undefined}
       aria-label={ariaLabel}

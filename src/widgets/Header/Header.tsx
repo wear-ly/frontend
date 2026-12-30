@@ -131,7 +131,9 @@ export default function Header() {
             <Suspense fallback={null}>
               <MyAccount isHeaderTransparent={isTransparent} />
             </Suspense>
-            <WishList />
+            <Suspense fallback={null}>
+              <WishList />
+            </Suspense>
             <ShoppingBag />
           </div>
 
