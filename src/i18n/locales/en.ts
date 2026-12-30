@@ -464,12 +464,12 @@ const en = {
     account: 'Account',
     hello: 'Hello',
     wishlist: 'Wishlist',
+    favorites: 'Favorites',
     myOrders: 'My orders',
     addresses: 'Addresses',
     changePassword: 'Change password',
     logOut: 'Log out',
     bonuses: 'Bonuses',
-    notifications: 'Notifications',
     user: 'User',
   },
   common: {

@@ -467,12 +467,12 @@ const uk: Dictionary = {
     account: 'Обліковий запис',
     hello: 'Вітаємо',
     wishlist: 'Обране',
+    favorites: 'Обране',
     myOrders: 'Мої замовлення',
     addresses: 'Адреси',
     changePassword: 'Змінити пароль',
     logOut: 'Вийти',
     bonuses: 'Бонуси',
-    notifications: 'Сповіщення',
     user: 'Користувач',
   },
   common: {

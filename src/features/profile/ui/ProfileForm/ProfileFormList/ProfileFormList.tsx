@@ -1,71 +1,64 @@
 'use client';
 
-import { ReactNode, useMemo, useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
-import Return from '@/features/profile/ui/ProfileForm/ProfileFormList/Return/Return';
-import MyBonuses from '@/features/profile/ui/ProfileForm/ProfileFormList/MyBonuses/MyBonuses';
-import PersonalData from '@/features/profile/ui/ProfileForm/ProfileFormList/PersonalData/PersonalData';
-import MyPurchases from '@/features/profile/ui/ProfileForm/ProfileFormList/MyPurchases/MyPurchases';
 import ChangePassword from '@/features/profile/ui/ProfileForm/ProfileFormList/ChangePassword/ChangePassword';
+import MyBonuses from '@/features/profile/ui/ProfileForm/ProfileFormList/MyBonuses/MyBonuses';
 import MyPromocodes from '@/features/profile/ui/ProfileForm/ProfileFormList/MyPromocodes/MyPromocodes';
+import MyPurchases from '@/features/profile/ui/ProfileForm/ProfileFormList/MyPurchases/MyPurchases';
+import PersonalData from '@/features/profile/ui/ProfileForm/ProfileFormList/PersonalData/PersonalData';
+import Return from '@/features/profile/ui/ProfileForm/ProfileFormList/Return/Return';
+import SideNav from '@/features/profile/ui/ProfileForm/SideNav/SideNav';
 import { useTranslation } from '@/i18n/useTranslation';
 
-type Tab =
-  | 'return'
-  | 'myPromocodes'
-  | 'personalData'
-  | 'myPurchases'
-  | 'changePassword'
-  | 'myBonuses';
+const PROFILE_SECTIONS = [
+  'my-purchases',
+  'my-bonuses',
+  'my-promocodes',
+  'return',
+  'personal-data',
+  'change-password',
+] as const;
+
+type ProfileSection = (typeof PROFILE_SECTIONS)[number];
+
+const SECTION_CONTENT: Record<ProfileSection, ReactNode> = {
+  'my-purchases': <MyPurchases />,
+  'my-bonuses': <MyBonuses />,
+  'my-promocodes': <MyPromocodes />,
+  return: <Return />,
+  'personal-data': <PersonalData />,
+  'change-password': <ChangePassword />,
+};
 
 const ProfileFormList = () => {
   const { t } = useTranslation();
+  const [activeSection, setActiveSection] = useState<ProfileSection>('personal-data');
 
-  const tabs = useMemo(
-    () => [
-      { id: 'myPurchases' as Tab, label: t.profile.myPurchases },
-      { id: 'myBonuses' as Tab, label: t.profile.myBonuses },
-      { id: 'myPromocodes' as Tab, label: t.profile.myPromocodes },
-      { id: 'return' as Tab, label: t.profile.return },
-      { id: 'personalData' as Tab, label: t.profile.personalData },
-      { id: 'changePassword' as Tab, label: t.profile.changePassword },
-    ],
-    [t],
-  );
-
-  const tabContent: Record<Tab, ReactNode> = {
-    return: <Return />,
-    myPromocodes: <MyPromocodes />,
-    personalData: <PersonalData />,
-    myPurchases: <MyPurchases />,
-    changePassword: <ChangePassword />,
-    myBonuses: <MyBonuses />,
+  const labels: Record<ProfileSection, string> = {
+    'my-purchases': t.profile.myPurchases,
+    'my-bonuses': t.profile.myBonuses,
+    'my-promocodes': t.profile.myPromocodes,
+    return: t.profile.return,
+    'personal-data': t.profile.personalData,
+    'change-password': t.profile.changePassword,
   };
 
-  const [activeTab, setActiveTab] = useState<Tab>('personalData');
+  const items = PROFILE_SECTIONS.map((id) => ({
+    id,
+    label: labels[id],
+  }));
 
   return (
-    <>
-      <div className="flex min-h-[50vh] mt-10">
-        <div className="flex flex-col gap-[32px] w-[25%]">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              className={`font-heading text-[16px] font-normal text-center w-[197px] rounded-lg px-0 py-[12px] transition-colors ${
-                activeTab === tab.id
-                  ? 'bg-black text-white'
-                  : 'bg-[#fafafa] text-[#4d4d4d] hover:bg-gray-300'
-              }`}
-              onClick={() => setActiveTab(tab.id)}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex-1">{tabContent[activeTab]}</div>
-      </div>
-    </>
+    <div className="mt-11 flex min-h-[50vh] flex-col gap-8 lg:flex-row lg:gap-0">
+      <SideNav
+        label={t.account.profile}
+        items={items}
+        activeId={activeSection}
+        onSelect={setActiveSection}
+      />
+      <div className="min-w-0 flex-1">{SECTION_CONTENT[activeSection]}</div>
+    </div>
   );
 };
 
