@@ -1,10 +1,16 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { useState, type ReactNode } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import type { ReactNode } from 'react';
 import { useSelector } from 'react-redux';
 
 import { useAuth } from '@/features/auth/hooks/useAuth';
+import {
+  getProfileHref,
+  parseNavParam,
+  PROFILE_TABS,
+  type ProfileTab,
+} from '@/features/profile/lib/profileNavigation';
 import AddressesList from '@/features/profile/ui/ProfileForm/AddressesList/AddressesList';
 import {
   exit,
@@ -20,16 +26,13 @@ import ProfilePlaceholder from '@/features/profile/ui/ProfileForm/ProfilePlaceho
 import { useTranslation } from '@/i18n/useTranslation';
 import { selectCurrentUser } from '@/store/slices/userSlice';
 
-const PROFILE_TABS = ['profile', 'favorites', 'addresses', 'orders'] as const;
-
-type ProfileTab = (typeof PROFILE_TABS)[number];
-
 const ProfileForm = () => {
   const { t } = useTranslation();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { logoutUser } = useAuth();
   const currentUser = useSelector(selectCurrentUser);
-  const [activeTab, setActiveTab] = useState<ProfileTab>('profile');
+  const activeTab = parseNavParam(searchParams.get('tab'), PROFILE_TABS, 'profile');
 
   const tabs: Record<ProfileTab, { name: string; icon: ReactNode }> = {
     profile: { name: t.account.profile, icon: user },
@@ -78,8 +81,8 @@ const ProfileForm = () => {
               key={tab}
               icon={tabs[tab].icon}
               name={tabs[tab].name}
+              href={getProfileHref(tab)}
               isActive={activeTab === tab}
-              onClick={() => setActiveTab(tab)}
             />
           ))}
           <MenuItem icon={exit} name={t.account.logOut} onClick={handleLogOut} />

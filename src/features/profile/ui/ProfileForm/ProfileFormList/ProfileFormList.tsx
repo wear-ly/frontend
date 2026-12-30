@@ -1,7 +1,14 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useSearchParams } from 'next/navigation';
+import type { ReactNode } from 'react';
 
+import {
+  getProfileHref,
+  parseNavParam,
+  PROFILE_SECTIONS,
+  type ProfileSection,
+} from '@/features/profile/lib/profileNavigation';
 import ChangePassword from '@/features/profile/ui/ProfileForm/ProfileFormList/ChangePassword/ChangePassword';
 import MyBonuses from '@/features/profile/ui/ProfileForm/ProfileFormList/MyBonuses/MyBonuses';
 import MyCards from '@/features/profile/ui/ProfileForm/ProfileFormList/MyCards/MyCards';
@@ -11,18 +18,6 @@ import PersonalData from '@/features/profile/ui/ProfileForm/ProfileFormList/Pers
 import Return from '@/features/profile/ui/ProfileForm/ProfileFormList/Return/Return';
 import SideNav from '@/features/profile/ui/ProfileForm/SideNav/SideNav';
 import { useTranslation } from '@/i18n/useTranslation';
-
-const PROFILE_SECTIONS = [
-  'my-purchases',
-  'my-bonuses',
-  'my-promocodes',
-  'return',
-  'personal-data',
-  'change-password',
-  'my-cards',
-] as const;
-
-type ProfileSection = (typeof PROFILE_SECTIONS)[number];
 
 const SECTION_CONTENT: Record<ProfileSection, ReactNode> = {
   'my-purchases': <MyPurchases />,
@@ -36,7 +31,12 @@ const SECTION_CONTENT: Record<ProfileSection, ReactNode> = {
 
 const ProfileFormList = () => {
   const { t } = useTranslation();
-  const [activeSection, setActiveSection] = useState<ProfileSection>('personal-data');
+  const searchParams = useSearchParams();
+  const activeSection = parseNavParam(
+    searchParams.get('section'),
+    PROFILE_SECTIONS,
+    'personal-data',
+  );
 
   const labels: Record<ProfileSection, string> = {
     'my-purchases': t.profile.myPurchases,
@@ -51,16 +51,12 @@ const ProfileFormList = () => {
   const items = PROFILE_SECTIONS.map((id) => ({
     id,
     label: labels[id],
+    href: getProfileHref('profile', id),
   }));
 
   return (
     <div className="mt-11 flex min-h-[50vh] flex-col gap-8 lg:flex-row lg:gap-0">
-      <SideNav
-        label={t.account.profile}
-        items={items}
-        activeId={activeSection}
-        onSelect={setActiveSection}
-      />
+      <SideNav label={t.account.profile} items={items} activeId={activeSection} />
       <div className="min-w-0 flex-1">{SECTION_CONTENT[activeSection]}</div>
     </div>
   );
