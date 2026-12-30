@@ -6,7 +6,7 @@ type FormInputProps = InputHTMLAttributes<HTMLInputElement> & {
 
 const FormInput = ({ label, id, className = '', ...rest }: FormInputProps) => {
   return (
-    <div className="flex flex-1 min-w-0 max-w-[391px] flex-col font-poppins gap-[20px]">
+    <div className="flex flex-1 min-w-0 flex-col font-poppins gap-[20px]">
       <label htmlFor={id}>{label}</label>
       <input
         id={id}

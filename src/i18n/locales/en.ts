@@ -760,6 +760,9 @@ const en = {
 
   address: {
     address: 'Address',
+    billingAddress: 'Billing Address',
+    delivery: 'Delivery',
+    billing: 'Billing',
     default: 'Default',
     edit: 'Edit',
     delete: 'Delete',
@@ -775,8 +778,9 @@ const en = {
     optional: 'Optional',
     city: 'City',
     postcode: 'Postcode',
+    postalCode: 'Postal code',
     country: 'Country',
-    phone: 'Phone',
+    phone: 'Phone number',
     cancel: 'Cancel',
     saveChanges: 'Save changes',
   },
