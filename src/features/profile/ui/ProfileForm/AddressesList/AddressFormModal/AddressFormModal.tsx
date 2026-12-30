@@ -2,8 +2,8 @@
 
 import type { FormEvent } from 'react';
 
+import AddressInput from '@/features/profile/ui/ProfileForm/AddressesList/AddressInput/AddressInput';
 import type { AddressFields } from '@/features/profile/ui/ProfileForm/AddressesList/types';
-import FormInput from '@/features/profile/ui/ProfileForm/FormInput/FormInput';
 import { useTranslation } from '@/i18n/useTranslation';
 import Modal from '@/widgets/ModalWindow/Modal';
 
@@ -60,7 +60,7 @@ const AddressFormModal = ({ title, initialValues, onSubmit, onClose }: AddressFo
         <div className="grid gap-x-[18px] gap-y-6 sm:grid-cols-2">
           {fields.map(({ name, label, placeholder }) => (
             <div key={name} className={name === 'street' ? 'sm:col-span-2' : undefined}>
-              <FormInput
+              <AddressInput
                 id={`address-${name}`}
                 name={name}
                 type={name === 'phone' ? 'tel' : 'text'}

@@ -6,8 +6,8 @@ import { useCallback, useState } from 'react';
 import addressJson from '@/data/profile_json/address_json/address.json';
 import AddressCard from '@/features/profile/ui/ProfileForm/AddressesList/AddressCard/AddressCard';
 import AddressFormModal from '@/features/profile/ui/ProfileForm/AddressesList/AddressFormModal/AddressFormModal';
+import AddressInput from '@/features/profile/ui/ProfileForm/AddressesList/AddressInput/AddressInput';
 import type { Address, AddressFields } from '@/features/profile/ui/ProfileForm/AddressesList/types';
-import FormInput from '@/features/profile/ui/ProfileForm/FormInput/FormInput';
 import { useTranslation } from '@/i18n/useTranslation';
 
 const AddressesList = () => {
@@ -85,10 +85,10 @@ const AddressesList = () => {
           <Image src="/images/catalog/Edit.svg" alt="" width={24} height={24} />
         </div>
         <form
-          className="mt-[31px] grid gap-x-[18px] gap-y-[31px] md:grid-cols-2"
+          className="mt-[31px] grid gap-x-5 gap-y-[31px] md:grid-cols-2"
           onSubmit={(event) => event.preventDefault()}
         >
-          <FormInput
+          <AddressInput
             id="billing-street"
             name="street"
             type="text"
@@ -96,7 +96,7 @@ const AddressesList = () => {
             label={t.address.streetAndHouseNumber}
             placeholder="221B Baker Street"
           />
-          <FormInput
+          <AddressInput
             id="billing-floor"
             name="floor"
             type="text"
@@ -105,7 +105,7 @@ const AddressesList = () => {
             label={t.address.floor}
             placeholder="2"
           />
-          <FormInput
+          <AddressInput
             id="billing-city"
             name="city"
             type="text"
@@ -113,7 +113,7 @@ const AddressesList = () => {
             label={t.address.city}
             placeholder="London"
           />
-          <FormInput
+          <AddressInput
             id="billing-postcode"
             name="postcode"
             type="text"
