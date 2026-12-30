@@ -1,28 +1,42 @@
-import { ReactNode } from 'react';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 type MenuItemProps = {
   icon: ReactNode;
   name: string;
-  isActive: boolean;
-  onClick: () => void;
-};
+} & ({ href: string; isActive: boolean } | { onClick: () => void });
 
-const MenuItem = ({ icon, name, isActive, onClick }: MenuItemProps) => {
-  const baseClasses =
-    'flex items-center gap-[4px] py-[12px] text-base whitespace-nowrap rounded-lg border cursor-pointer';
-  const stateClasses = isActive
-    ? 'px-[30.5px] text-white bg-black border-black'
-    : 'px-[19.5px] text-[#4d4d4d] border-[#4d4d4d]';
+const baseClass =
+  'flex h-[50px] min-w-[142px] cursor-pointer items-center justify-center gap-[4px] rounded-lg border px-4 text-base whitespace-nowrap transition-colors';
+const activeClass = 'border-black bg-black text-white';
+const inactiveClass = 'border-[#4d4d4d] text-[#4d4d4d] hover:bg-gray-200 hover:text-black';
 
-  return (
-    <button type="button" className={`${baseClasses} ${stateClasses}`} onClick={onClick}>
-      <span
-        className="flex items-center justify-center w-[24px] h-[24px] stroke-current"
-        aria-hidden="true"
-      >
+const MenuItem = ({ icon, name, ...action }: MenuItemProps) => {
+  const content = (
+    <>
+      <span className="flex size-6 items-center justify-center" aria-hidden="true">
         {icon}
       </span>
       <span>{name}</span>
+    </>
+  );
+
+  if ('href' in action) {
+    return (
+      <Link
+        href={action.href}
+        scroll={false}
+        aria-current={action.isActive ? 'page' : undefined}
+        className={`${baseClass} ${action.isActive ? activeClass : inactiveClass}`}
+      >
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <button type="button" className={`${baseClass} ${inactiveClass}`} onClick={action.onClick}>
+      {content}
     </button>
   );
 };

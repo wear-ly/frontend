@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 
 import { useAuth } from '@/features/auth/hooks/useAuth';
@@ -32,7 +32,9 @@ export default function ProfilePage() {
 
   return (
     <div>
-      <ProfileForm />
+      <Suspense fallback={null}>
+        <ProfileForm />
+      </Suspense>
     </div>
   );
 }
