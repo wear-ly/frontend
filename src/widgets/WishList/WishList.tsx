@@ -3,18 +3,16 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { useSessionEmail } from '@/features/auth/hooks/useSessionEmail';
 import { useWishlistAuth } from '@/features/wishlist/context/WishlistAuthProvider';
-import { useWishlist } from '@/features/wishlist/hooks/useWishlist';
+import { useWishlistItems } from '@/features/wishlist/hooks/useWishlistItems';
 import { useTranslation } from '@/i18n/useTranslation';
 import { getHeaderActionClass, isActivePath } from '@/widgets/Header/headerActionClasses';
 
 export default function WishList() {
   const { t } = useTranslation();
   const pathname = usePathname();
-  const { hasSession } = useSessionEmail();
   const { requireAuth } = useWishlistAuth();
-  const { items } = useWishlist();
+  const { items, hasSession } = useWishlistItems();
   const isActive = isActivePath(pathname, '/profile');
   const count = items.length;
   const countLabel = count > 9 ? '9+' : String(count);

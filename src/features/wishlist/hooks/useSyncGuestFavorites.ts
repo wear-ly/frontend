@@ -10,7 +10,7 @@ import {
   useLazyGetFavoritesQuery,
 } from '@/store/endpoints/favoritesEndpoints';
 import { api } from '@/store/api';
-import { upsertWishlistItem } from '@/store/slices/wishlistSlice';
+import { removeFromWishlist, upsertWishlistItem } from '@/store/slices/wishlistSlice';
 import type { RootState } from '@/store/store';
 import type { ProductVariant, WishlistItem } from '@/store/types';
 
@@ -44,10 +44,12 @@ export function useSyncGuestFavorites() {
         const token = typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null;
         if (!token) return;
 
-        const [serverFavorites, variants] = await Promise.all([
-          fetchFavorites().unwrap(),
-          fetchVariants().unwrap(),
-        ]);
+        const serverFavorites = await fetchFavorites().unwrap();
+        const needsVariants = itemsRef.current.some(
+          (item) =>
+            !item.favoriteId && item.variantId == null && toApiProductId(item.productId) != null,
+        );
+        const variants = needsVariants ? await fetchVariants(undefined, true).unwrap() : [];
 
         const serverVariantIds = new Set(serverFavorites.map((item) => item.variantId));
         let createdAny = false;
@@ -56,7 +58,15 @@ export function useSyncGuestFavorites() {
           if (item.favoriteId && item.favoriteId > 0) continue;
 
           const variantId = resolveVariantId(item, variants);
-          if (variantId == null || serverVariantIds.has(variantId)) continue;
+          if (variantId == null) continue;
+
+          if (serverVariantIds.has(variantId)) {
+            if (item.variantId == null) {
+              dispatch(removeFromWishlist(item.productId));
+              dispatch(upsertWishlistItem({ productId: item.productId, variantId }));
+            }
+            continue;
+          }
 
           try {
             const created = await createFavorite({ product_variant: variantId }).unwrap();
