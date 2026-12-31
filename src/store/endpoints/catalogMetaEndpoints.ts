@@ -13,8 +13,8 @@ import type {
 export const catalogMetaEndpoints = api.injectEndpoints({
   endpoints: (builder) => ({
     getColors: builder.query<CatalogColor[], void>({
-      query: () => '/api/colors/',
-      transformResponse: (response: unknown) => unwrapList<CatalogColor>(response),
+      queryFn: (_arg, _api, _extra, baseQuery) =>
+        fetchAllPages<CatalogColor>(baseQuery, '/api/colors/'),
     }),
     getSizes: builder.query<CatalogSize[], void>({
       queryFn: (_arg, _api, _extra, baseQuery) =>

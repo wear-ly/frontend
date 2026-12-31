@@ -1,7 +1,10 @@
+import type { FetchBaseQueryError } from '@reduxjs/toolkit/query';
+
 import { api } from '@/store/api';
 import { normalizeProduct } from '@/store/api/mappers/products.mapper';
 import { fetchAllPages } from '@/store/api/fetchAllPages';
 import { unwrapList } from '@/store/api/unwrapList';
+import { catalogMetaEndpoints } from '@/store/endpoints/catalogMetaEndpoints';
 import type {
   ApiProduct,
   ProductCardData,
@@ -19,6 +22,24 @@ export type SimilarProductsPayload = {
 function isNumericProductId(value: string) {
   return /^\d+$/.test(value);
 }
+
+const productListEndpoints = api.injectEndpoints({
+  endpoints: (builder) => ({
+    /**
+     * Raw list of products from the backend.
+     * Useful when we need to resolve product by slug (the backend exposes /api/products/{id}/ only).
+     */
+    getProductsRaw: builder.query<ApiProduct[], void>({
+      queryFn: (_arg, _api, _extra, baseQuery) =>
+        fetchAllPages<ApiProduct>(baseQuery, '/api/products/'),
+      providesTags: ['Product'],
+    }),
+  }),
+  overrideExisting: process.env.NODE_ENV !== 'production',
+});
+
+const loadProductList = () =>
+  productListEndpoints.endpoints.getProductsRaw.initiate(undefined, { subscribe: false });
 
 export const productsEndpoints = api.injectEndpoints({
   endpoints: (builder) => ({
@@ -53,40 +74,8 @@ export const productsEndpoints = api.injectEndpoints({
       query: (id) => ({ url: `/api/products/${id}/`, method: 'DELETE' }),
       invalidatesTags: ['Product'],
     }),
-    /**
-     * Raw list of products from the backend.
-     * Useful when we need to resolve product by slug (the backend exposes /api/products/{id}/ only).
-     */
-    getProductsRaw: builder.query<ApiProduct[], void>({
-      queryFn: (_arg, _api, _extra, baseQuery) =>
-        fetchAllPages<ApiProduct>(baseQuery, '/api/products/'),
-      providesTags: ['Product'],
-    }),
-    /**
-     * Resolve a product by slug (or numeric id passed as string) using the raw list.
-     * Returns null when the product is not found.
-     */
-    getProductBySlug: builder.query<ApiProduct | null, string>({
-      async queryFn(slugOrId, _api, _extraOptions, baseQuery) {
-        const result = await baseQuery('/api/products/?limit=500');
-
-        if (result.error) {
-          return { error: result.error };
-        }
-
-        const data = unwrapList<ApiProduct>(result.data);
-        const numericId = Number(slugOrId);
-        const product =
-          data.find((item) => item.slug === slugOrId) ??
-          (isNumericProductId(slugOrId) ? data.find((item) => item.id === numericId) : undefined) ??
-          null;
-
-        return { data: product };
-      },
-      providesTags: (_result, _error, slugOrId) => [{ type: 'Product', id: `product-${slugOrId}` }],
-    }),
     getProductDetailsBySlugOrId: builder.query<ApiProduct | null, string>({
-      async queryFn(slugOrId, _api, _extraOptions, baseQuery) {
+      async queryFn(slugOrId, { dispatch }, _extraOptions, baseQuery) {
         const numericId = Number(slugOrId);
 
         if (isNumericProductId(slugOrId)) {
@@ -99,22 +88,13 @@ export const productsEndpoints = api.injectEndpoints({
           return { data: (productResult.data as ApiProduct) ?? null };
         }
 
-        let matchedProduct: ApiProduct | null = null;
-        let offset = 0;
+        const list = await dispatch(loadProductList());
 
-        while (!matchedProduct && offset < 1000) {
-          const listResult = await baseQuery(`/api/products/?limit=100&offset=${offset}`);
-
-          if (listResult.error) {
-            if (offset === 0) return { error: listResult.error };
-            break;
-          }
-
-          const products = unwrapList<ApiProduct>(listResult.data);
-          matchedProduct = products.find((item) => item.slug === slugOrId) ?? null;
-          if (products.length < 100) break;
-          offset += products.length;
+        if (!list.data) {
+          return { error: list.error as FetchBaseQueryError };
         }
+
+        const matchedProduct = list.data.find((item) => item.slug === slugOrId);
 
         if (!matchedProduct) {
           return { data: null };
@@ -139,43 +119,34 @@ export const productsEndpoints = api.injectEndpoints({
       SimilarProductsPayload,
       { productId: number; subcategoryId: number }
     >({
-      async queryFn({ productId, subcategoryId }, _api, _extraOptions, baseQuery) {
-        const productsResult = await baseQuery(
-          `/api/products/?subcategory=${subcategoryId}&limit=24`,
-        );
+      async queryFn({ productId, subcategoryId }, { dispatch }) {
+        const { getProductVariants, getProductImages } = catalogMetaEndpoints.endpoints;
+        const [list, variants, images] = await Promise.all([
+          dispatch(loadProductList()),
+          dispatch(getProductVariants.initiate(undefined, { subscribe: false })),
+          dispatch(getProductImages.initiate(undefined, { subscribe: false })),
+        ]);
 
-        if (productsResult.error) {
-          return { error: productsResult.error };
+        if (!list.data) {
+          return { error: list.error as FetchBaseQueryError };
         }
 
-        const products = unwrapList<ApiProduct>(productsResult.data).filter(
+        const products = list.data.filter(
           (item) =>
-            Number(item.id) !== Number(productId) && item.is_active !== false && !item.is_hidden,
+            Number(item.subcategory) === Number(subcategoryId) &&
+            Number(item.id) !== Number(productId) &&
+            item.is_active !== false &&
+            !item.is_hidden,
         );
+        const watchedIds = new Set([Number(productId), ...products.map((item) => Number(item.id))]);
 
-        try {
-          const [variantsResult, imagesResult] = await Promise.all([
-            baseQuery('/api/product-variants/?limit=2500'),
-            baseQuery('/api/product-images/?limit=50'),
-          ]);
-
-          const watchedIds = new Set(products.map((item) => Number(item.id)));
-          watchedIds.add(Number(productId));
-
-          return {
-            data: {
-              products,
-              variants: variantsResult.error
-                ? []
-                : unwrapList<ProductVariant>(variantsResult.data).filter((variant) =>
-                    watchedIds.has(Number(variant.product)),
-                  ),
-              images: imagesResult.error ? [] : unwrapList<ProductImageRecord>(imagesResult.data),
-            },
-          };
-        } catch {
-          return { data: { products, variants: [], images: [] } };
-        }
+        return {
+          data: {
+            products,
+            variants: (variants.data ?? []).filter((item) => watchedIds.has(Number(item.product))),
+            images: images.data ?? [],
+          },
+        };
       },
       providesTags: (_result, _error, arg) => [{ type: 'Product', id: `similar-${arg.productId}` }],
     }),
@@ -190,8 +161,8 @@ export const {
   useCreateProductMutation,
   usePatchProductMutation,
   useDeleteProductMutation,
-  useGetProductsRawQuery,
-  useGetProductBySlugQuery,
   useGetProductDetailsBySlugOrIdQuery,
   useGetSimilarProductsQuery,
 } = productsEndpoints;
+
+export const { useGetProductsRawQuery } = productListEndpoints;
