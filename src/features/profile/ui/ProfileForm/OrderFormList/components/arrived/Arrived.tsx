@@ -2,23 +2,21 @@
 
 import { useRef, useState } from 'react';
 
-import { ARRIVED_FIRST_PAGE } from '@/features/profile/lib/arrivedOrders';
+import { useArrivedOrders } from '@/features/profile/lib/useArrivedOrders';
 import ArrivedOrderCard from '@/features/profile/ui/ProfileForm/OrderFormList/components/arrived/ArrivedOrderCard';
 import OrdersPagination from '@/features/profile/ui/ProfileForm/OrderFormList/components/arrived/OrdersPagination';
 import { useTranslation } from '@/i18n/useTranslation';
-import { useGetOrderHistoryQuery } from '@/store/endpoints/orderHistoryEndpoints';
+
+const ORDERS_PER_PAGE = 5;
 
 const Arrived = () => {
   const { t } = useTranslation();
   const listRef = useRef<HTMLDivElement>(null);
-  const [offset, setOffset] = useState(ARRIVED_FIRST_PAGE.offset);
-  const { data, isError, isFetching, refetch } = useGetOrderHistoryQuery({
-    ...ARRIVED_FIRST_PAGE,
-    offset,
-  });
+  const [page, setPage] = useState(1);
+  const { orders, isError, refetch } = useArrivedOrders();
 
-  const handlePageChange = (nextOffset: number) => {
-    setOffset(nextOffset);
+  const handlePageChange = (nextPage: number) => {
+    setPage(nextPage);
     listRef.current?.scrollIntoView();
   };
 
@@ -37,25 +35,21 @@ const Arrived = () => {
     );
   }
 
-  if (!data) return <p role="status">{t.orderFormList.loading}</p>;
+  if (!orders) return <p role="status">{t.orderFormList.loading}</p>;
 
-  if (data.total === 0) return <p>{t.orderFormList.empty}</p>;
+  if (orders.length === 0) return <p>{t.orderFormList.empty}</p>;
 
   return (
     <div
       ref={listRef}
-      aria-busy={isFetching}
-      className={`flex scroll-mt-[calc(var(--site-header-offset)+24px)] flex-col gap-12 pb-12 transition-opacity ${
-        isFetching ? 'opacity-50' : ''
-      }`}
+      className="flex scroll-mt-[calc(var(--site-header-offset)+24px)] flex-col gap-10 pb-12"
     >
-      {data.orders.map((order) => (
+      {orders.slice((page - 1) * ORDERS_PER_PAGE, page * ORDERS_PER_PAGE).map((order) => (
         <ArrivedOrderCard key={order.id} order={order} />
       ))}
       <OrdersPagination
-        limit={ARRIVED_FIRST_PAGE.limit}
-        offset={offset}
-        total={data.total}
+        page={page}
+        pageCount={Math.ceil(orders.length / ORDERS_PER_PAGE)}
         onChange={handlePageChange}
       />
     </div>

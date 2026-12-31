@@ -1,19 +1,17 @@
 import { formatMessage, useTranslation } from '@/i18n/useTranslation';
 
 type OrdersPaginationProps = {
-  limit: number;
-  offset: number;
-  total: number;
-  onChange: (offset: number) => void;
+  page: number;
+  pageCount: number;
+  onChange: (page: number) => void;
 };
 
 const buttonClass =
   'flex size-10 items-center justify-center rounded-lg border border-black text-base transition-colors disabled:cursor-not-allowed disabled:opacity-40';
 const inactiveClass = 'bg-white text-black enabled:hover:bg-gray-200';
 
-const OrdersPagination = ({ limit, offset, total, onChange }: OrdersPaginationProps) => {
+const OrdersPagination = ({ page, pageCount, onChange }: OrdersPaginationProps) => {
   const { t } = useTranslation();
-  const pageCount = Math.ceil(total / limit);
 
   if (pageCount < 2) return null;
 
@@ -26,25 +24,25 @@ const OrdersPagination = ({ limit, offset, total, onChange }: OrdersPaginationPr
         type="button"
         aria-label={t.orderFormList.previousPage}
         className={`${buttonClass} ${inactiveClass}`}
-        disabled={offset === 0}
-        onClick={() => onChange(offset - limit)}
+        disabled={page === 1}
+        onClick={() => onChange(page - 1)}
       >
         ‹
       </button>
       {Array.from({ length: pageCount }, (_, index) => {
-        const pageOffset = index * limit;
-        const isActive = pageOffset === offset;
+        const itemPage = index + 1;
+        const isActive = itemPage === page;
 
         return (
           <button
-            key={pageOffset}
+            key={itemPage}
             type="button"
-            aria-label={formatMessage(t.orderFormList.page, { page: index + 1 })}
+            aria-label={formatMessage(t.orderFormList.page, { page: itemPage })}
             aria-current={isActive ? 'page' : undefined}
             className={`${buttonClass} ${isActive ? 'bg-black text-white' : inactiveClass}`}
-            onClick={() => onChange(pageOffset)}
+            onClick={() => onChange(itemPage)}
           >
-            {index + 1}
+            {itemPage}
           </button>
         );
       })}
@@ -52,8 +50,8 @@ const OrdersPagination = ({ limit, offset, total, onChange }: OrdersPaginationPr
         type="button"
         aria-label={t.orderFormList.nextPage}
         className={`${buttonClass} ${inactiveClass}`}
-        disabled={offset + limit >= total}
-        onClick={() => onChange(offset + limit)}
+        disabled={page === pageCount}
+        onClick={() => onChange(page + 1)}
       >
         ›
       </button>
