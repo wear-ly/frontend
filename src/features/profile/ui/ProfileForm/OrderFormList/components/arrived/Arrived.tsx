@@ -1,64 +1,69 @@
-import arrived from '@/data/MyOrders_json/ArrivedOrderDelivery.json';
-import statusArrivedDeliveryImg from '@/../public/images/MyOrders/Arrived/Arrived.png';
-import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
-import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
-import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
+'use client';
+
+import { useRef, useState } from 'react';
+
+import { pickMainImageUrl } from '@/features/catalog/lib/resolveVariantOffer';
+import { ARRIVED_FIRST_PAGE } from '@/features/profile/lib/arrivedOrders';
+import ArrivedOrderCard from '@/features/profile/ui/ProfileForm/OrderFormList/components/arrived/ArrivedOrderCard';
+import OrdersPagination from '@/features/profile/ui/ProfileForm/OrderFormList/components/arrived/OrdersPagination';
+import { useTranslation } from '@/i18n/useTranslation';
+import { useGetProductImagesQuery } from '@/store/endpoints/catalogMetaEndpoints';
+import { useGetOrderHistoryQuery } from '@/store/endpoints/orderHistoryEndpoints';
 
 const Arrived = () => {
-  const order = arrived;
+  const { t } = useTranslation();
+  const listRef = useRef<HTMLDivElement>(null);
+  const [offset, setOffset] = useState(ARRIVED_FIRST_PAGE.offset);
+  const { data, isError, isFetching, refetch } = useGetOrderHistoryQuery({
+    ...ARRIVED_FIRST_PAGE,
+    offset,
+  });
+  const { data: images = [] } = useGetProductImagesQuery();
+
+  const getImageUrl = (variantId: number | null) =>
+    pickMainImageUrl(images.filter((image) => image.product_variant === variantId));
+
+  const handlePageChange = (nextOffset: number) => {
+    setOffset(nextOffset);
+    listRef.current?.scrollIntoView();
+  };
+
+  if (isError) {
+    return (
+      <div role="alert" className="flex flex-col items-start gap-4">
+        <p className="m-0">{t.orderFormList.loadError}</p>
+        <button
+          type="button"
+          className="rounded-lg border border-black px-4 py-2"
+          onClick={() => refetch()}
+        >
+          {t.orderFormList.retry}
+        </button>
+      </div>
+    );
+  }
+
+  if (!data) return <p role="status">{t.orderFormList.loading}</p>;
+
+  if (data.total === 0) return <p>{t.orderFormList.empty}</p>;
+
   return (
-    <div>
-      {order.map((item) => (
-        <div key={item.id} className={'border border-[#000000] rounded-lg mb-12'}>
-          <p className={'p-3'}>Order ID</p>
-          <div className={'flex justify-between items-center px-3'}>
-            <div className={'flex gap-2'}>
-              <ShoppingBagOutlinedIcon />
-              <p className={'text-base '}>TTN {item.id}</p>
-            </div>
-            <div className={'flex flex-row gap-7 h-7.5'}>
-              <p>Estimated delivery date {item.date}</p>
-              <img src={statusArrivedDeliveryImg.src} alt="" />
-            </div>
-          </div>
-          <div className={'flex justify-between px-5 pt-5'}>
-            <div className={'flex gap-2'}>
-              <LocalShippingOutlinedIcon />
-              <p>{item.address}</p>
-            </div>
-            <div className={'flex'}>
-              <PlaceOutlinedIcon />
-              <p>{item.street}</p>
-            </div>
-          </div>
-          {item.order.map((item) => (
-            <div key={item.image.length} className={'flex  border rounded-lg mx-5 my-10 py-5 '}>
-              <div>
-                <img className={'h-60 w-45'} src={item.image} alt="" />
-              </div>
-              <div className={'flex-1 mx-3 px-3'}>
-                <p className={'my-3.5 font-semibold'}>{item.name}</p>
-                <p className={'my-3.5'}>{item.title}</p>
-                <p className={'my-3.5 opacity-40'}>{item.code}</p>
-                <p className={'my-3.5 font-semibold'}>{item.size}</p>
-                <div className={'flex justify-between '}>
-                  <p className={'text-lg font-light'}>{item.price}</p>
-                  <p className={'border rounded-lg px-6 py-2'}>{item.count}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-          <div className={'flex justify-between px-4 bg-[#F7F7F6] rounded-lg'}>
-            <p className={'text-lg font-bold '}>Total: $305</p>
-            <div>
-              <button className={'border rounded-lg p-2 text-white bg-black w-25 mx-3'}>
-                Reorder
-              </button>
-              <button className={'border rounded-lg p-2 w-25'}>Details</button>
-            </div>
-          </div>
-        </div>
+    <div
+      ref={listRef}
+      aria-busy={isFetching}
+      className={`flex scroll-mt-[calc(var(--site-header-offset)+24px)] flex-col gap-12 pb-12 transition-opacity ${
+        isFetching ? 'opacity-50' : ''
+      }`}
+    >
+      {data.orders.map((order) => (
+        <ArrivedOrderCard key={order.id} order={order} getImageUrl={getImageUrl} />
       ))}
+      <OrdersPagination
+        limit={ARRIVED_FIRST_PAGE.limit}
+        offset={offset}
+        total={data.total}
+        onChange={handlePageChange}
+      />
     </div>
   );
 };
