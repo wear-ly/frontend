@@ -38,7 +38,13 @@ export const wishlistSlice = createSlice({
       state.items = state.items.filter((item) => item.productId !== action.payload);
     },
     mergeRemoteWishlist(state, action: PayloadAction<WishlistItem[]>) {
-      const remote = action.payload.filter((item) => item.productId || item.variantId);
+      const remote = action.payload
+        .filter((item) => item.productId || item.variantId)
+        .map((item) => {
+          if (item.productId) return item;
+          const known = state.items.find((localItem) => sameItem(localItem, item));
+          return { ...item, productId: known?.productId ?? '' };
+        });
       const localOnly = state.items.filter(
         (item) => !remote.some((remoteItem) => sameItem(item, remoteItem)),
       );

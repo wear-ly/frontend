@@ -1,9 +1,9 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useCallback, useRef } from 'react';
+import { useDispatch } from 'react-redux';
 
-import { useSessionEmail } from '@/features/auth/hooks/useSessionEmail';
+import { useWishlistItems } from '@/features/wishlist/hooks/useWishlistItems';
 import {
   pickVariantForProduct,
   productIdFromVariantId,
@@ -14,44 +14,24 @@ import { useGetProductVariantsQuery } from '@/store/endpoints/catalogMetaEndpoin
 import {
   useCreateFavoriteMutation,
   useDeleteFavoriteMutation,
-  useGetFavoritesQuery,
 } from '@/store/endpoints/favoritesEndpoints';
 import {
   addToWishlist,
-  mergeRemoteWishlist,
   removeFromWishlist,
   upsertWishlistItem,
 } from '@/store/slices/wishlistSlice';
-import type { RootState } from '@/store/store';
 import type { ProductVariant } from '@/store/types';
 
 const EMPTY_VARIANTS: ProductVariant[] = [];
 
 export function useWishlist() {
   const dispatch = useDispatch();
-  const { hasSession } = useSessionEmail();
-  const items = useSelector((state: RootState) => state.wishlist.items);
   const pendingIds = useRef(new Set<string>());
 
-  const { data: remoteFavorites, isSuccess: isRemoteReady } = useGetFavoritesQuery(undefined, {
-    skip: !hasSession,
-  });
   const { data: variants = EMPTY_VARIANTS } = useGetProductVariantsQuery();
+  const { items, hasSession } = useWishlistItems(variants);
   const [createFavorite] = useCreateFavoriteMutation();
   const [deleteFavorite] = useDeleteFavoriteMutation();
-
-  const remoteItems = useMemo(
-    () =>
-      (remoteFavorites ?? [])
-        .map((favorite) => toWishlistItem(favorite, variants))
-        .filter((item) => Boolean(item.productId) || Boolean(item.variantId)),
-    [remoteFavorites, variants],
-  );
-
-  useEffect(() => {
-    if (!hasSession || !isRemoteReady || !remoteFavorites) return;
-    dispatch(mergeRemoteWishlist(remoteItems));
-  }, [dispatch, hasSession, isRemoteReady, remoteFavorites, remoteItems]);
 
   const isInWishlist = useCallback(
     (productId: string) =>

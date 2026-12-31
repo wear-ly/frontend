@@ -7,7 +7,8 @@ import Arrived from '@/features/profile/ui/ProfileForm/OrderFormList/components/
 import Canceled from '@/features/profile/ui/ProfileForm/OrderFormList/components/canceled/Canceled';
 import MyOrder from '@/data/MyOrders_json/MyOrderDelivery.json';
 import CancelDelivery from '@/data/MyOrders_json/CanceledDelivery.json';
-import arrived from '@/data/MyOrders_json/ArrivedOrderDelivery.json';
+import { ARRIVED_FIRST_PAGE } from '@/features/profile/lib/arrivedOrders';
+import { useGetOrderHistoryQuery } from '@/store/endpoints/orderHistoryEndpoints';
 
 type Tab = 'delivery' | 'arrived' | 'canceled';
 
@@ -15,14 +16,15 @@ const OrderFormList = () => {
   const { t } = useTranslation();
   const arrOrederJson = MyOrder;
   const arrOrederCancelDeliveryJson = CancelDelivery;
-  const arrOrederArrivedDeliveryJson = arrived;
+  const { data: arrivedOrders } = useGetOrderHistoryQuery(ARRIVED_FIRST_PAGE);
+  const arrivedCount = arrivedOrders?.total ?? 0;
   const tabs = useMemo(
     () => [
       { id: 'delivery' as Tab, label: t.orderFormList.delivery, count: arrOrederJson.length },
       {
         id: 'arrived' as Tab,
         label: t.orderFormList.arrived,
-        count: arrOrederArrivedDeliveryJson.length,
+        count: arrivedCount,
       },
       {
         id: 'canceled' as Tab,
@@ -30,12 +32,7 @@ const OrderFormList = () => {
         count: arrOrederCancelDeliveryJson.length,
       },
     ],
-    [
-      t,
-      arrOrederJson.length,
-      arrOrederArrivedDeliveryJson.length,
-      arrOrederCancelDeliveryJson.length,
-    ],
+    [t, arrOrederJson.length, arrivedCount, arrOrederCancelDeliveryJson.length],
   );
 
   const tabContent: Record<Tab, ReactNode> = {
