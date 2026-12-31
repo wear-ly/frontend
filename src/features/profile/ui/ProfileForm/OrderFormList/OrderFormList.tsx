@@ -7,7 +7,8 @@ import Arrived from '@/features/profile/ui/ProfileForm/OrderFormList/components/
 import Canceled from '@/features/profile/ui/ProfileForm/OrderFormList/components/canceled/Canceled';
 import MyOrder from '@/data/MyOrders_json/MyOrderDelivery.json';
 import CancelDelivery from '@/data/MyOrders_json/CanceledDelivery.json';
-import { useArrivedOrders } from '@/features/profile/lib/useArrivedOrders';
+import { ARRIVED_FIRST_PAGE } from '@/features/profile/lib/arrivedOrders';
+import { useGetOrderHistoryQuery } from '@/store/endpoints/orderHistoryEndpoints';
 
 type Tab = 'delivery' | 'arrived' | 'canceled';
 
@@ -15,8 +16,8 @@ const OrderFormList = () => {
   const { t } = useTranslation();
   const arrOrederJson = MyOrder;
   const arrOrederCancelDeliveryJson = CancelDelivery;
-  const { orders: arrivedOrders } = useArrivedOrders();
-  const arrivedCount = arrivedOrders?.length ?? 0;
+  const { data: arrivedOrders } = useGetOrderHistoryQuery(ARRIVED_FIRST_PAGE);
+  const arrivedCount = arrivedOrders?.total ?? 0;
   const tabs = useMemo(
     () => [
       { id: 'delivery' as Tab, label: t.orderFormList.delivery, count: arrOrederJson.length },
