@@ -1,16 +1,14 @@
 import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
-import Image from 'next/image';
 
 import { formatMessage, useTranslation } from '@/i18n/useTranslation';
 import type { Order } from '@/store/types';
 
 type ArrivedOrderCardProps = {
   order: Order;
-  getImageUrl: (variantId: number | null) => string | undefined;
 };
 
-const ArrivedOrderCard = ({ order, getImageUrl }: ArrivedOrderCardProps) => {
+const ArrivedOrderCard = ({ order }: ArrivedOrderCardProps) => {
   const { t, locale } = useTranslation();
   const intlLocale = locale === 'uk' ? 'uk-UA' : 'en-US';
   const money = new Intl.NumberFormat(intlLocale, {
@@ -40,47 +38,33 @@ const ArrivedOrderCard = ({ order, getImageUrl }: ArrivedOrderCardProps) => {
       </header>
 
       <ul className="flex flex-col gap-5 px-5 pb-5">
-        {order.items.map((item) => {
-          const imageUrl = getImageUrl(item.product_variant);
-
-          return (
-            <li
-              key={item.id}
-              className="flex gap-4 rounded-lg border border-black p-3 sm:gap-6 sm:p-5"
-            >
-              <div className="flex h-27 w-20 shrink-0 items-center justify-center rounded-lg bg-[#fafafa] text-black/40 sm:h-40 sm:w-30">
-                {imageUrl ? (
-                  <Image
-                    src={imageUrl}
-                    alt={item.product_name}
-                    width={120}
-                    height={160}
-                    className="size-full object-contain"
-                  />
-                ) : (
-                  <ShoppingBagOutlinedIcon aria-hidden="true" />
-                )}
-              </div>
-              <div className="flex min-w-0 flex-1 flex-col gap-3">
-                <p className="m-0 font-semibold">{item.product_name}</p>
-                <p className="m-0">{item.color}</p>
-                <p className="m-0 opacity-40">
-                  {formatMessage(t.orderFormList.productCode, { code: item.sku })}
+        {order.items.map((item) => (
+          <li
+            key={item.id}
+            className="flex gap-4 rounded-lg border border-black p-3 sm:gap-6 sm:p-5"
+          >
+            <div className="flex h-27 w-20 shrink-0 items-center justify-center rounded-lg bg-[#fafafa] text-black/40 sm:h-40 sm:w-30">
+              <ShoppingBagOutlinedIcon aria-hidden="true" />
+            </div>
+            <div className="flex min-w-0 flex-1 flex-col gap-3">
+              <p className="m-0 font-semibold">{item.product_name}</p>
+              <p className="m-0">{item.color}</p>
+              <p className="m-0 opacity-40">
+                {formatMessage(t.orderFormList.productCode, { code: item.sku })}
+              </p>
+              <p className="m-0 font-semibold">{item.size}</p>
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
+                <p className="m-0 text-lg">{money.format(Number(item.unit_price))}</p>
+                <p
+                  aria-label={`${t.orderFormList.quantity}: ${item.quantity}`}
+                  className="m-0 rounded-lg border border-black px-6 py-2"
+                >
+                  {item.quantity}
                 </p>
-                <p className="m-0 font-semibold">{item.size}</p>
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
-                  <p className="m-0 text-lg">{money.format(Number(item.unit_price))}</p>
-                  <p
-                    aria-label={`${t.orderFormList.quantity}: ${item.quantity}`}
-                    className="m-0 rounded-lg border border-black px-6 py-2"
-                  >
-                    {item.quantity}
-                  </p>
-                </div>
               </div>
-            </li>
-          );
-        })}
+            </div>
+          </li>
+        ))}
       </ul>
 
       <footer className="flex flex-wrap items-center justify-between gap-4 bg-[#f7f7f6] p-5">

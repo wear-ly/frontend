@@ -2,12 +2,10 @@
 
 import { useRef, useState } from 'react';
 
-import { pickMainImageUrl } from '@/features/catalog/lib/resolveVariantOffer';
 import { ARRIVED_FIRST_PAGE } from '@/features/profile/lib/arrivedOrders';
 import ArrivedOrderCard from '@/features/profile/ui/ProfileForm/OrderFormList/components/arrived/ArrivedOrderCard';
 import OrdersPagination from '@/features/profile/ui/ProfileForm/OrderFormList/components/arrived/OrdersPagination';
 import { useTranslation } from '@/i18n/useTranslation';
-import { useGetProductImagesQuery } from '@/store/endpoints/catalogMetaEndpoints';
 import { useGetOrderHistoryQuery } from '@/store/endpoints/orderHistoryEndpoints';
 
 const Arrived = () => {
@@ -18,10 +16,6 @@ const Arrived = () => {
     ...ARRIVED_FIRST_PAGE,
     offset,
   });
-  const { data: images = [] } = useGetProductImagesQuery();
-
-  const getImageUrl = (variantId: number | null) =>
-    pickMainImageUrl(images.filter((image) => image.product_variant === variantId));
 
   const handlePageChange = (nextOffset: number) => {
     setOffset(nextOffset);
@@ -56,7 +50,7 @@ const Arrived = () => {
       }`}
     >
       {data.orders.map((order) => (
-        <ArrivedOrderCard key={order.id} order={order} getImageUrl={getImageUrl} />
+        <ArrivedOrderCard key={order.id} order={order} />
       ))}
       <OrdersPagination
         limit={ARRIVED_FIRST_PAGE.limit}
