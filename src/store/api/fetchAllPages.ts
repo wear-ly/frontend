@@ -7,44 +7,43 @@ type ListBaseQuery = (
   arg: string | FetchArgs,
 ) => ListBaseQueryResult | PromiseLike<ListBaseQueryResult>;
 
-const MAX_PAGES = 100;
+const PARALLEL_REQUESTS = 6;
 
-function readNextUrl(response: unknown): string | null {
-  if (!response || typeof response !== 'object') return null;
-  const next = (response as { next?: unknown }).next;
-  return typeof next === 'string' && next.length > 0 ? next : null;
-}
+function getRemainingPageUrls(response: unknown, pageSize: number): string[] {
+  if (!response || typeof response !== 'object' || pageSize === 0) return [];
+  const { next, count } = response as { next?: unknown; count?: unknown };
+  if (typeof next !== 'string' || !next || typeof count !== 'number') return [];
 
-function toRelativeUrl(next: string): string {
-  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL ?? '';
-  if (baseUrl && next.startsWith(baseUrl)) {
-    return next.slice(baseUrl.length) || '/';
-  }
+  const { pathname, searchParams } = new URL(next, 'http://localhost');
+  const usesOffset = searchParams.has('offset');
 
-  try {
-    const url = new URL(next);
-    return `${url.pathname}${url.search}`;
-  } catch {
-    return next;
-  }
+  return Array.from({ length: Math.ceil(count / pageSize) - 1 }, (_item, index) => {
+    const params = new URLSearchParams(searchParams);
+    if (usesOffset) params.set('offset', String((index + 1) * pageSize));
+    else params.set('page', String(index + 2));
+    return `${pathname}?${params}`;
+  });
 }
 
 export async function fetchAllPages<T>(
   baseQuery: ListBaseQuery,
   url: string,
 ): Promise<{ data: T[] } | { error: FetchBaseQueryError }> {
-  const items: T[] = [];
-  let nextUrl: string | null = url;
+  const firstPage = await baseQuery(url);
+  if (firstPage.error) return { error: firstPage.error };
 
-  for (let page = 0; nextUrl && page < MAX_PAGES; page += 1) {
-    const result = await baseQuery(nextUrl);
-    if (result.error) {
-      return { error: result.error };
+  const items = [...unwrapList<T>(firstPage.data)];
+  const urls = getRemainingPageUrls(firstPage.data, items.length);
+
+  for (let start = 0; start < urls.length; start += PARALLEL_REQUESTS) {
+    const pages = await Promise.all(
+      urls.slice(start, start + PARALLEL_REQUESTS).map((pageUrl) => baseQuery(pageUrl)),
+    );
+
+    for (const page of pages) {
+      if (page.error) return { error: page.error };
+      items.push(...unwrapList<T>(page.data));
     }
-
-    items.push(...unwrapList<T>(result.data));
-    const next = readNextUrl(result.data);
-    nextUrl = next ? toRelativeUrl(next) : null;
   }
 
   return { data: items };
